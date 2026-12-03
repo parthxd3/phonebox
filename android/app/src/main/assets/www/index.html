@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>PhoneBox</title>
+<title>XDDocK</title>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="controls.css">
 <link rel="stylesheet" href="appearance.css">
@@ -99,7 +99,7 @@
         var ver = /Chrome\/(\d+)/.exec(navigator.userAgent);
         text.textContent = 'This Android System WebView' + (ver ? ' (version ' + ver[1] + ')' : '')
           + ' is too old to run the panel. Update Android System WebView or '
-          + 'Google Chrome from Google Play (version 80 or later), then open PhoneBox again.';
+          + 'Google Chrome from Google Play (version 80 or later), then open XDDocK again.';
       }
       if (btn) btn.style.display = 'none';
       el.hidden = false; el.style.display = 'flex';
@@ -107,7 +107,7 @@
       return;
     }
     // The notice names Android System WebView and Chrome; the iOS shell's WebKit is part of the OS and can't be updated that way.
-    if (window.__phoneboxIOS) return;
+    if (window.__xddockIOS) return;
     if (window.CSS && typeof CSS.supports === 'function' && CSS.supports('font-size', '1cqw')) return;
     try { if (sessionStorage.getItem('pb-wv-dismissed') === '1') return; } catch (_) {}
     el.hidden = false; el.style.display = 'flex';
@@ -196,6 +196,7 @@
 <script src="locale-zz-changelog.js"></script>
 <script src="locale-zz-ghstars.js"></script>
 <script src="locale-zz-ghnotes.js"></script>
+<script src="locale-zz-xddock.js"></script>
 <script src="i18n.js"></script>
 <script type="module" src="main.js"></script>
 </body>

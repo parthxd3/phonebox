@@ -1,26 +1,26 @@
 # Installation and connections
 
-[Back to PhoneBox](../README.md) · [User guide](GUIDE.md) · [Development](DEVELOPMENT.md)
+[Back to XDDocK](../README.md) · [User guide](GUIDE.md) · [Development](DEVELOPMENT.md)
 
 [Quick start](#quick-start) · [Wi-Fi & Tailscale](#wi-fi--tailscale) · [Updates](#updates) · [FAQ & troubleshooting](#faq--troubleshooting)
 
 ## Quick start
 
-### 1. Install PhoneBox on the computer
+### 1. Install XDDocK on the computer
 
 **Windows 10/11 x64 or Windows 11 ARM64**: open PowerShell (a normal window, not *Run as administrator*) and paste:
 
 ```powershell
-irm https://raw.githubusercontent.com/ersinkoc/phonebox/main/setup.ps1 | iex
+irm https://raw.githubusercontent.com/parthxd3/phonebox/main/setup.ps1 | iex
 ```
 
 **Linux and macOS**: open a terminal and paste (run it as yourself, not with `sudo`):
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/ersinkoc/phonebox/main/setup.sh | bash
+curl -fsSL https://raw.githubusercontent.com/parthxd3/phonebox/main/setup.sh | bash
 ```
 
-Setup installs the [latest release](https://github.com/ersinkoc/phonebox/releases/latest) and anything missing:
+Setup installs the [latest release](https://github.com/parthxd3/phonebox/releases/latest) and anything missing:
 
 1. **Checks the computer**: Windows x64 / ARM64; Linux x64 / ARM64 with glibc; macOS on Apple silicon or Intel.
 2. **Downloads and checks the agent**: the download must match the release's SHA-256 checksums. With the
@@ -36,18 +36,18 @@ Setup installs the [latest release](https://github.com/ersinkoc/phonebox/release
 
    | | Program | Settings (kept on reinstall) |
    |---|---|---|
-   | Windows | `%LOCALAPPDATA%\PhoneBox\app` | `%APPDATA%\PhoneBox` |
-   | Linux | `~/.local/share/PhoneBox/app` | `~/.config/PhoneBox` |
-   | macOS | `~/Library/Application Support/PhoneBox/app` | `~/Library/Application Support/PhoneBox` |
+   | Windows | `%LOCALAPPDATA%\XDDocK\app` | `%APPDATA%\XDDocK` |
+   | Linux | `~/.local/share/XDDocK/app` | `~/.config/XDDocK` |
+   | macOS | `~/Library/Application Support/XDDocK/app` | `~/Library/Application Support/XDDocK` |
 
-   It adds a Start Menu shortcut on Windows, and asks whether to start PhoneBox at login: a Startup-folder shortcut
+   It adds a Start Menu shortcut on Windows, and asks whether to start XDDocK at login: a Startup-folder shortcut
    on Windows, a systemd user service on Linux, a launchd agent on macOS.
 6. **Puts the app on the phone over USB**, if you want. It shows how to turn on USB debugging and waits for the phone.
 7. **Starts the agent** and opens its settings at <http://127.0.0.1:8765>.
 
 The agent installs for your user. System package managers may request administrator rights for missing dependencies;
 on Linux, setup asks before using `sudo`. Run it again
-any time to update or repair PhoneBox; settings and pairings are kept. Both scripts skip devices listed under
+any time to update or repair XDDocK; settings and pairings are kept. Both scripts skip devices listed under
 **Settings › General › Phone connection › Ignored USB devices**, even when passed an explicit serial. If the
 installer cannot verify the USB policy, it installs the desktop agent and skips the phone app.
 This also applies when an older agent cannot read the policy from an existing configuration. Read [`setup.ps1`](../setup.ps1) or
@@ -61,7 +61,7 @@ and changes nothing.
 | `-Yes` | `--yes` | Take the default answer to every question (unattended) |
 | `-NoPhone` | `--no-phone` | Do not install the app over USB (for a Wi-Fi-only phone) |
 | `-Serial <id>` | `--serial <id>` | The phone to use when several are connected (`adb devices`) |
-| `-NoAutostart` | `--no-autostart` | Do not start PhoneBox at login |
+| `-NoAutostart` | `--no-autostart` | Do not start XDDocK at login |
 | `-NoStart` | `--no-start` | Install only |
 | — | `--no-extras` | Do not offer the optional helpers |
 | `-Version 0.9.8` | `--version 0.9.8` | Install that release instead of the latest |
@@ -70,11 +70,11 @@ and changes nothing.
 To pass options:
 
 ```powershell
-& ([scriptblock]::Create((irm https://raw.githubusercontent.com/ersinkoc/phonebox/main/setup.ps1))) -NoPhone
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/parthxd3/phonebox/main/setup.ps1))) -NoPhone
 ```
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/ersinkoc/phonebox/main/setup.sh | bash -s -- --no-phone
+curl -fsSL https://raw.githubusercontent.com/parthxd3/phonebox/main/setup.sh | bash -s -- --no-phone
 ```
 
 </details>
@@ -83,73 +83,73 @@ curl -fsSL https://raw.githubusercontent.com/ersinkoc/phonebox/main/setup.sh | b
 
 - **The Windows agent is not code-signed yet.** [SignPath Foundation](../README.md#code-signing-policy) accepted the project; releases are signed once its release certificate is issued.
   Windows SmartScreen or an antivirus may warn about a new, unsigned program, and some antivirus engines have flagged
-  it ([#69](https://github.com/ersinkoc/phonebox/issues/69)). Setup only installs a file that matches the release
-  checksum. If your antivirus removes `PhoneBoxAgent.exe`, setup says so; restore it from quarantine or report it.
+  it. Setup only installs a file that matches the release
+  checksum. If your antivirus removes `XDDocKAgent.exe`, setup says so; restore it from quarantine or report it.
 - **"This script contains malicious content and has been blocked by your antivirus software"**
   (`ScriptContainedMaliciousContent`) when you paste the `irm … | iex` line: Microsoft Defender scans a script that is
-  run straight from the internet and sometimes flags the setup script's own download-and-check code as suspicious
-  ([#789](https://github.com/ersinkoc/phonebox/issues/789)). Nothing was installed. Use the Windows installer
-  (`PhoneBox-<version>-win-x64-setup.exe`) or the agent zip from the
-  [latest release](https://github.com/ersinkoc/phonebox/releases/latest) instead; both are listed with their SHA-256
+  run straight from the internet and sometimes flags the setup script's own download-and-check code as suspicious.
+  Nothing was installed. Use the Windows installer
+  (`XDDocK-<version>-win-x64-setup.exe`) or the agent zip from the
+  [latest release](https://github.com/parthxd3/phonebox/releases/latest) instead; both are listed with their SHA-256
   in `SHA256SUMS-<version>.txt`. These don't install adb, which the USB connection and installing the phone app over
   the cable need: run `winget install Google.PlatformTools` (the agent finds it), or install the APK from the release
   and pair the phone over Wi-Fi instead.
 - **Smart App Control** (Windows 11) blocks programs that are neither signed nor known to Microsoft. The agent is
-  not code-signed yet (signing through SignPath Foundation waits for its release certificate, [#56](https://github.com/ersinkoc/phonebox/issues/56)),
-  so with Smart App Control on, Windows refuses to start it: "An Application Control policy has blocked this file"
-  ([#69](https://github.com/ersinkoc/phonebox/issues/69)). Setup warns you first, still installs it, and explains
+  not code-signed yet,
+  so with Smart App Control on, Windows refuses to start it: "An Application Control policy has blocked this file".
+  Setup warns you first, still installs it, and explains
   if Windows blocks it. Please keep Smart App Control on: on older Windows builds it cannot be turned back on without
   resetting Windows. In evaluation mode it blocks nothing yet. On a work or school computer, an AppLocker or group
   policy can block the agent too; its administrator can allow it.
 - **USB debugging gives a computer you allow control over the phone.** Allow only your own computers. You can
   withdraw them on the phone under *Developer options › Revoke USB debugging authorisations*.
 - **Wi-Fi is off until you turn it on.** Until then the agent listens only on this computer (`127.0.0.1:8765`).
-  When you turn it on, Windows asks to let PhoneBox through the firewall: allow *Private* networks only. On Linux
-  with ufw or firewalld, open TCP port 8766 for your local network. Every connection PhoneBox makes is listed in
+  When you turn it on, Windows asks to let XDDocK through the firewall: allow *Private* networks only. On Linux
+  with ufw or firewalld, open TCP port 8766 for your local network. Every connection XDDocK makes is listed in
   the [privacy policy](../PRIVACY.md).
 - **Linux USB permissions**: if `adb devices` shows `no permissions`, adb also needs udev rules. Install
   `android-sdk-platform-tools-common` on Debian/Ubuntu or `android-udev` on Arch. Some systems also need the
   `plugdev` group (`sudo usermod -aG plugdev $USER`, then log out and in). Setup points this out when it happens.
 - **Linux shortcuts that type or press keys** use `xdotool` on X11. On Wayland they use `wtype` (wlroots desktops such
   as Sway and Hyprland) or `ydotool` (KDE Plasma and GNOME: neither offers ordinary programs the virtual keyboard
-  protocol `wtype` needs, and `wtype` fails there with "Compositor does not support the virtual keyboard protocol"). PhoneBox uses ydotool 0.1.x (Ubuntu 24.04's `ydotool`
+  protocol `wtype` needs, and `wtype` fails there with "Compositor does not support the virtual keyboard protocol"). XDDocK uses ydotool 0.1.x (Ubuntu 24.04's `ydotool`
   package, `sudo apt install ydotool`; 1.x isn't supported yet), which needs no `ydotoold` but needs write access to
   `/dev/uinput`. Give that access through a group of its own, not `input`: the `input` group can usually also read
   the real keyboards (`/dev/input/event*`), and with them every password typed. For example:
   `sudo groupadd --system uinput`, the udev rule `KERNEL=="uinput", GROUP="uinput", MODE="0660",
   OPTIONS+="static_node=uinput"` in `/etc/udev/rules.d/60-uinput.rules`, `sudo usermod -aG uinput $USER`, then
-  restart. Any program you run can then send key presses and mouse input, as PhoneBox does. ydotool presses the keys
+  restart. Any program you run can then send key presses and mouse input, as XDDocK does. ydotool presses the keys
   of a US layout, so on other layouts some characters come out different, and it types only ASCII.
 - **The Trackpad widget on Linux** moves the pointer with `xdotool` on X11. On Wayland (KDE Plasma, GNOME, wlroots)
   xdotool reaches only XWayland windows, so it uses `ydotool` **1.x** (Ubuntu 26.04, Debian 13, Fedora and Arch
   package it), whose `ydotoold` service must be running: 0.1.x can't hold a button or turn the wheel, so drag and
   scroll would not work, and the agent's log says why. The same `/dev/uinput` access as above applies.
-- **On macOS**, the agent is signed with PhoneBox's own certificate, not an Apple Developer ID. The first time,
+- **On macOS**, the agent is signed with XDDocK's own certificate, not an Apple Developer ID. The first time,
   macOS may ask whether it may control Music or Spotify (for Now Playing), or accept incoming connections (with Wi-Fi
   on). Shortcuts that press keys, and the Trackpad widget (its mouse events and its gestures), need *System Settings ›
-  Privacy & Security › Accessibility* for PhoneBoxAgent; it
+  Privacy & Security › Accessibility* for XDDocKAgent; it
   carries over to later updates. Before 0.9.22 the agent was signed ad hoc, and macOS dropped the permission with every
-  update, so after updating from an older version allow it once more: remove PhoneBoxAgent there with *−* and add it
-  again, even if it is listed and switched on ([#269](https://github.com/ersinkoc/phonebox/issues/269)).
-- **The macOS app lives in the menu bar.** Running as `PhoneBox.app` it has no Dock icon or window; a phone icon in the
+  update, so after updating from an older version allow it once more: remove XDDocKAgent there with *−* and add it
+  again, even if it is listed and switched on.
+- **The macOS app lives in the menu bar.** Running as `XDDocK.app` it has no Dock icon or window; a phone icon in the
   menu bar shows whether the phone is connected and offers Open Settings, Check for Updates (and Install update when
   there is one), Restart Agent, Show Log, Open Config Folder, Start at Login and Quit. Start at Login adds a launchd
-  agent (`net.oxog.phonebox.app`) that opens the app, found by its bundle identifier so moving the app does not break it,
+  agent (`com.xddock.app`) that opens the app, found by its bundle identifier so moving the app does not break it,
   at your next login; it is greyed out while `setup.sh`'s own login agent exists (and `setup.sh` removes this one, so the
   two never both start). Quitting from the system (logout, `osascript`) stops the agent the same way the menu's Quit does. The agent started by `setup.sh` or from a terminal has no menu bar icon; `--menu-bar` adds one,
-  `--no-menu-bar` (or `PHONEBOX_NO_MENU_BAR=1`) removes it from the app.
+  `--no-menu-bar` (or `XDDOCK_NO_MENU_BAR=1`) removes it from the app.
 - **Windows USB drivers**: if the phone never appears, Windows may need its USB driver. Google phones use the
   Google USB Driver; other brands have one on their support site.
-- **Scoop users**: setup stops if PhoneBox is installed with Scoop, so two copies don't fight over the same port.
-  Keep using `scoop update phonebox`, or `scoop uninstall phonebox` first and then run setup.
+- **Scoop users**: setup stops if XDDocK is installed with Scoop, so two copies don't fight over the same port.
+  Keep using `scoop update xddock`, or `scoop uninstall xddock` first and then run setup.
 - **musl Linux** (Alpine) has no release build yet.
 
 </details>
 
 #### Windows on ARM
 
-The first release with a native ARM64 package includes `PhoneBoxAgent-<version>-win-arm64.zip`.
-Run the Windows setup command above to install it, or extract the ZIP and run `PhoneBoxAgent.exe`.
+The first release with a native ARM64 package includes `XDDocKAgent-<version>-win-arm64.zip`.
+Run the Windows setup command above to install it, or extract the ZIP and run `XDDocKAgent.exe`.
 The setup script selects ARM64 even when PowerShell itself is running under emulation. Windows on ARM requires Windows 11.
 
 For older releases, try the portable `win-x64` ZIP using [Windows 11 x64 emulation](https://learn.microsoft.com/en-us/windows/arm/apps-on-arm-x86-emulation).
@@ -171,7 +171,7 @@ Update a portable copy manually. Wi-Fi pairing below works without Android USB d
   Setup installs the app, or use *Settings › General › Install the phone app* later. Then the phone wakes up and
   opens the panel whenever it is plugged in.
 - **Over Wi-Fi only**, with no developer options or adb: install the APK from the
-  [release page](https://github.com/ersinkoc/phonebox/releases/latest) on the phone. Then on the computer turn on
+  [release page](https://github.com/parthxd3/phonebox/releases/latest) on the phone. Then on the computer turn on
   *Settings › General › Wi-Fi & Tailscale*, click **Pair a phone over Wi-Fi** and scan the QR code (see
   [Wi-Fi & Tailscale](#wi-fi--tailscale)).
 
@@ -179,28 +179,28 @@ The settings are at <http://127.0.0.1:8765>, on Windows also from the tray icon.
 
 ### Other ways to install
 
-- **Manual download**: the [release](https://github.com/ersinkoc/phonebox/releases/latest) has the signed Android
+- **Manual download**: the [release](https://github.com/parthxd3/phonebox/releases/latest) has the signed Android
   APK and agents for Windows x64/ARM64, Linux x64/ARM64 and macOS Apple silicon/Intel, with SHA-256 checksums and build
   provenance. Unzip the agent and run it. It can update itself only from the install folder in the table above. On a Mac,
-  the `.dmg` holds `PhoneBox.app`: drag it to Applications (or `~/Applications`) and open it. It has no window; the settings
+  the `.dmg` holds `XDDocK.app`: drag it to Applications (or `~/Applications`) and open it. It has no window; the settings
   are at http://127.0.0.1:8765. If you installed with `setup.sh`, that agent is already running and holds the port, so first quit it
-  and run `launchctl unload ~/Library/LaunchAgents/net.oxog.phonebox.agent.plist` (otherwise opening the app only reopens its settings,
+  and run `launchctl unload ~/Library/LaunchAgents/com.xddock.agent.plist` (otherwise opening the app only reopens its settings,
   and the login job starts the old agent again). It is not notarized, so macOS blocks it the first time: open it once, then allow it in *System Settings › Privacy &
   Security › Open Anyway* (right-click › Open works only up to macOS 14). The Accessibility permission is recorded per
-  app, so allow PhoneBox there once more when you move between this app and an agent started from the zip or `setup.sh`.
+  app, so allow XDDocK there once more when you move between this app and an agent started from the zip or `setup.sh`.
 - **Scoop** (Windows), which can then put the app on the phone from *Settings › General › Install the phone app*:
 
   ```powershell
-  scoop bucket add phonebox https://github.com/ersinkoc/phonebox
-  scoop install main/adb phonebox/phonebox
+  scoop bucket add xddock https://github.com/parthxd3/phonebox
+  scoop install main/adb xddock/xddock
   ```
 
 - **Linux in a container on a QNAP NAS**: [QNAP.md](QNAP.md) runs the agent in Container Station, for a panel that
   stays on without the computer, paired over Wi-Fi.
-- **winget**: a package (`ersinkoc.PhoneBox`) is prepared in [`packaging/winget`](../packaging/winget) for
-  winget-pkgs. Once it is accepted, `winget install ersinkoc.PhoneBox` will install it.
-- **Windows x64 installer**: `PhoneBox-<version>-win-x64-setup.exe` on the release installs for the current user (no
-  administrator), into the folder the agent updates itself in, with a Start Menu shortcut and an optional *Start PhoneBox
+- **winget**: a package (`ParthXD3.XDDocK`) is prepared in [`packaging/winget`](../packaging/winget) for
+  winget-pkgs. Once it is accepted, `winget install ParthXD3.XDDocK` will install it.
+- **Windows x64 installer**: `XDDocK-<version>-win-x64-setup.exe` on the release installs for the current user (no
+  administrator), into the folder the agent updates itself in, with a Start Menu shortcut and an optional *Start XDDocK
   with Windows*. Uninstall it from *Settings › Apps*; your settings are kept. The agent updates itself from the release,
   so *Apps & features* keeps showing the version the installer wrote (the one first installed); *Settings › General ›
   Updates* shows the running one. Run again with nothing ticked to turn *Start with Windows* off (a silent run with no
@@ -211,44 +211,44 @@ The settings are at <http://127.0.0.1:8765>, on Windows also from the tray icon.
   `JAVA_HOME` set and `ANDROID_HOME` or `android/local.properties` (`sdk.dir`) pointing at the SDK.
 
   ```powershell
-  git clone https://github.com/ersinkoc/phonebox; cd phonebox
+  git clone https://github.com/parthxd3/phonebox; cd xddock
   .\scripts\install.ps1 -Apk -Autostart   # add -Serial <id> with several devices; -BuildApk always rebuilds the app
   ```
 
   ```sh
-  git clone https://github.com/ersinkoc/phonebox && cd phonebox
+  git clone https://github.com/parthxd3/phonebox && cd xddock
   ./scripts/install.sh --apk --autostart  # systemd user service (Linux) or launchd agent (macOS)
   ```
 
 ### Stop and start the agent
 
-On Windows, use **Quit** in the tray menu. Start it again from the Start Menu (search for **PhoneBox**); with
+On Windows, use **Quit** in the tray menu. Start it again from the Start Menu (search for **XDDocK**); with
 **Start with Windows** on, it also starts at the next sign-in.
-On Linux, setup installs a systemd user service named `phonebox` (no sudo needed):
+On Linux, setup installs a systemd user service named `xddock` (no sudo needed):
 
 ```sh
-systemctl --user stop phonebox            # off until the next login; start / restart / status work the same way
-systemctl --user disable --now phonebox   # off, and no longer started at login (enable --now turns both back on)
+systemctl --user stop xddock            # off until the next login; start / restart / status work the same way
+systemctl --user disable --now xddock   # off, and no longer started at login (enable --now turns both back on)
 ```
 
-On macOS, `launchctl unload ~/Library/LaunchAgents/net.oxog.phonebox.agent.plist` stops it, and `launchctl load`
+On macOS, `launchctl unload ~/Library/LaunchAgents/com.xddock.agent.plist` stops it, and `launchctl load`
 with the same path starts it again. While the agent is off, the phone shows that it is offline and reconnects by
 itself once the agent runs again.
 
 ### Uninstall
 
 ```powershell
-& ([scriptblock]::Create((irm https://raw.githubusercontent.com/ersinkoc/phonebox/main/scripts/uninstall.ps1))) # add -Purge -Apk
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/parthxd3/phonebox/main/scripts/uninstall.ps1))) # add -Purge -Apk
 ```
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/ersinkoc/phonebox/main/scripts/uninstall.sh | bash -s --   # add --purge --apk
+curl -fsSL https://raw.githubusercontent.com/parthxd3/phonebox/main/scripts/uninstall.sh | bash -s --   # add --purge --apk
 ```
 
 Without options it removes the program and the start-at-login entry and keeps the settings. `-Purge` / `--purge` also
 deletes the settings, and `-Apk` / `--apk` removes the app from the connected phone.
 
-If you uninstall PhoneBox while **power standby** is on, the phone may keep *stay awake while charging* switched off.
+If you uninstall XDDocK while **power standby** is on, the phone may keep *stay awake while charging* switched off.
 Turn standby off first (**Settings › General › Display › Power standby: Off**), which puts the setting back. If it is
 already off, turn *Stay awake* back on in the phone's Developer options, or run
 `adb shell settings put global stay_on_while_plugged_in 7` (use your own value if it was different).
@@ -272,14 +272,14 @@ already off, turn *Stay awake* back on in the phone's Developer options, or run
 | Shortcuts, lock, screen off | ✓ | ✓ (`loginctl`; screen off: `xset` on X11, `kscreen-doctor` on KDE Plasma Wayland, Mutter over D-Bus on GNOME Wayland) | ✓ (`open`, `pmset`) |
 | Command widgets | PowerShell | bash | zsh |
 | Claude / Codex quotas & sessions, GitHub, webhooks | ✓ | ✓ | ✓ (Claude token from the Keychain) |
-| Tray icon | ✓ | — (settings in the browser) | Menu bar icon when run as `PhoneBox.app`; none for the agent `setup.sh` starts |
-| Start at login | Startup folder | systemd user service | launchd agent (`setup.sh`, or PhoneBox.app's *Start at Login*) |
+| Tray icon | ✓ | — (settings in the browser) | Menu bar icon when run as `XDDocK.app`; none for the agent `setup.sh` starts |
+| Start at login | Startup folder | systemd user service | launchd agent (`setup.sh`, or XDDocK.app's *Start at Login*) |
 
 On Windows, Now playing shows the apps that appear in Windows' own media controls (the panel above the volume in Quick Settings): Spotify, browsers, Media Player and most streaming apps. A player that does not report itself there, such as VLC 3, stays blank on the phone. While no other app is in those controls, play / pause sends the keyboard's media key, which such a player may act on (VLC does when its media keys are global hotkeys or it is in front), but the phone cannot tell whether it plays.
 Some players report the track without a playback timeline, so the progress bar stays at zero. NetEase Cloud Music 3.1.41 reports the duration and position after you install the optional [InfLink-rs](https://github.com/apoint123/inflink-rs) plugin and restart the player.
 To check what your player reports, open `/api/media` at the settings page address (`http://127.0.0.1:8765/` by default) while a track is playing. Check `media.durMs` for the duration and refresh to see whether `media.posMs` advances.
 
-On macOS, `nowplaying-cli` supplies system media metadata and cover art. The agent labels matching Safari or Chrome tabs as YouTube or YouTube Music. The progress bar advances from the last position supplied by macOS; Safari may report an outdated starting position. Volume follows the selected system output. When macOS does not expose its volume, an optional `m1ddc` installation can read it from a compatible display; display volume is read only in PhoneBox. Unsupported outputs show `n/a`. Apple silicon GPU usage comes from IORegistry when macOS exposes it; temperature, power and VRAM figures may remain unavailable.
+On macOS, `nowplaying-cli` supplies system media metadata and cover art. The agent labels matching Safari or Chrome tabs as YouTube or YouTube Music. The progress bar advances from the last position supplied by macOS; Safari may report an outdated starting position. Volume follows the selected system output. When macOS does not expose its volume, an optional `m1ddc` installation can read it from a compatible display; display volume is read only in XDDocK. Unsupported outputs show `n/a`. Apple silicon GPU usage comes from IORegistry when macOS exposes it; temperature, power and VRAM figures may remain unavailable.
 
 </details>
 
@@ -292,25 +292,25 @@ both: the card is the main GPU, the GPU details widget can show either.
 
 #### LibreHardwareMonitor on Windows
 
-PhoneBox reads LibreHardwareMonitor's sensor list from `http://127.0.0.1:8085/data.json` by default.
+XDDocK reads LibreHardwareMonitor's sensor list from `http://127.0.0.1:8085/data.json` by default.
 
 1. Download the latest release from
    [LibreHardwareMonitor's releases](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/releases), unzip it
    to a folder of its own and start `LibreHardwareMonitor.exe` **as administrator** (CPU temperatures and several GPU
    sensors need it).
 2. In its menu choose **Options › Remote Web Server › Run**. If you use a different port, set the same port in
-   the **LibreHardwareMonitor** section below the preview in PhoneBox Settings › Pages, then click **Save**.
-3. Check `http://127.0.0.1:<port>/data.json` in a browser on the PC. PhoneBox shows the CPU temperature, package power
+   the **LibreHardwareMonitor** section below the preview in XDDocK Settings › Pages, then click **Save**.
+3. Check `http://127.0.0.1:<port>/data.json` in a browser on the PC. XDDocK shows the CPU temperature, package power
    and extra GPU values as your hardware reports them. If the previous port was unavailable, the next reading can take
    up to 30 seconds.
 4. To keep it running: **Options › Start Minimized**, **Minimize To Tray** and **Run On Windows Startup**.
 
-PhoneBox reads NVIDIA cards with `nvidia-smi` as well, one long-running process. If your screens go black for a moment
-while PhoneBox runs (some drivers do that while `nvidia-smi` asks the card), turn off **Read NVIDIA cards with
+XDDocK reads NVIDIA cards with `nvidia-smi` as well, one long-running process. If your screens go black for a moment
+while XDDocK runs (some drivers do that while `nvidia-smi` asks the card), turn off **Read NVIDIA cards with
 nvidia-smi** in the same section: `nvidia-smi` is then never started, and LibreHardwareMonitor, or Windows' own GPU
 counters, supply the GPU readings.
 
-The web server answers on every network the PC is on. If Windows Firewall asks, PhoneBox only needs it on this
+The web server answers on every network the PC is on. If Windows Firewall asks, XDDocK only needs it on this
 computer, so you can leave the network access unchecked. Menu names are those of recent LibreHardwareMonitor versions
 and may differ slightly in older ones.
 
@@ -322,12 +322,12 @@ Wi-Fi is off by default. To turn it on:
 2. In **General**, scroll down to **Wi-Fi & Tailscale** and turn on **Let the phone connect without the USB cable**.
 3. Click **Save**, then **Restart to apply** at the top of the page. The line next to **Pair a phone over Wi-Fi**
    says "Listening on port 8766" once it works.
-4. Allow PhoneBox through the firewall when Windows asks.
+4. Allow XDDocK through the firewall when Windows asks.
 
 Then pair the phone in one of two ways:
 
 - **Without a cable:** click **Pair a phone over Wi-Fi**. The window shows a QR code that downloads the app and one
-  that pairs. Scan the second with the phone's camera, open the link and tap **Open in PhoneBox**; the phone asks you
+  that pairs. Scan the second with the phone's camera, open the link and tap **Open in XDDocK**; the phone asks you
   to confirm a code that the window also shows. No developer options, USB debugging or adb needed. The QR code holds
   the PC's addresses, its certificate fingerprint and a one-time code (5 minutes, single use), never the key itself.
   A phone paired this way only uses Wi-Fi: plugging it into the PC does not wake it or open the panel, there is no
@@ -357,8 +357,8 @@ accepts an update signed with the same key as the installed app; the agent never
 and the phone app) and the latest release, newest first; it asks GitHub for them only when you open it.
 When GitHub turns away anonymous requests (it answers 503 / 504 now and then), the agent asks again with the
 [GitHub CLI](https://cli.github.com)'s token if `gh` is signed in; the token only goes to `api.github.com`.
-A Mac agent running from `PhoneBox.app` (the `.dmg` of a release) updates the same way, by replacing the whole app: it
-downloads the release's `PhoneBox-<version>-<rid>.dmg`, checks it against the release checksums and the new app's signature, swaps it
+A Mac agent running from `XDDocK.app` (the `.dmg` of a release) updates the same way, by replacing the whole app: it
+downloads the release's `XDDocK-<version>-<rid>.dmg`, checks it against the release checksums and the new app's signature, swaps it
 in and restarts. The app must sit in a folder you can write to, such as `~/Applications`.
 See the [changelog](../CHANGELOG.md).
 
@@ -394,7 +394,7 @@ When an install over USB ends with `INSTALL_FAILED_USER_RESTRICTED: Install canc
 for a confirmation on the phone and nobody answered it in time, or installs over USB are restricted on the phone
 (*Install via USB* alone doesn't lift that; look for *USB installation management* or a similar entry in MIUI's
 security or permissions settings, as the name varies by version). Install again and confirm on the phone, or copy the APK to
-the phone (`adb push PhoneBox-<version>.apk /sdcard/Download/`, with `-s <serial>` from `adb devices` when more
+the phone (`adb push XDDocK-<version>.apk /sdcard/Download/`, with `-s <serial>` from `adb devices` when more
 than one device is connected), check it against the release's
 `SHA256SUMS-<version>.txt`, and install it
 from the phone's file manager.
@@ -409,7 +409,7 @@ cable, or a port straight on the computer instead of a hub or a front-panel port
 On some Samsung phones the USB data link restarts each time charging stops, starts or changes speed, and adb sees
 the phone go away for a few seconds. **Protect battery** (charging stops at 85 % and starts again below it) does
 this every few minutes, and fast charging can too. Turning Protect battery off made the drops rare on a Galaxy A31
-(Android 11), but not gone ([#410](https://github.com/ersinkoc/phonebox/issues/410)); there, Wi-Fi with the phone on
+(Android 11), but not gone; there, Wi-Fi with the phone on
 a charger of its own works without drops.
 </details>
 
@@ -462,5 +462,5 @@ key as the installed app — if you built the app yourself, keep using your own 
 
 <details><summary><b>Can I use it without root?</b></summary>
 
-Yes. PhoneBox needs no root on the phone and no admin rights on the PC.
+Yes. XDDocK needs no root on the phone and no admin rights on the PC.
 </details>

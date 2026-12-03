@@ -1,4 +1,4 @@
-package net.oxog.phonebox.deskpanel
+package com.xddock.deskpanel
 
 import java.io.ByteArrayInputStream
 import java.io.InputStream

@@ -1,8 +1,8 @@
 <#
 .SYNOPSIS
-  Installs PhoneBox-<version>-win-x64-setup.exe silently, checks the result, runs the installed agent, upgrades over it and
-  uninstalls. It changes the current user's real PhoneBox install (%LOCALAPPDATA%\PhoneBox\app), so it is for CI runners and
-  throwaway machines. Settings (%APPDATA%\PhoneBox) are not touched.
+  Installs XDDocK-<version>-win-x64-setup.exe silently, checks the result, runs the installed agent, upgrades over it and
+  uninstalls. It changes the current user's real XDDocK install (%LOCALAPPDATA%\XDDocK\app), so it is for CI runners and
+  throwaway machines. Settings (%APPDATA%\XDDocK) are not touched.
 #>
 param(
     [Parameter(Mandatory)][string]$Setup,
@@ -11,24 +11,24 @@ param(
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot
 $setup = (Resolve-Path -LiteralPath $Setup).Path
-$app = Join-Path $env:LOCALAPPDATA 'PhoneBox\app'
-$exe = Join-Path $app 'PhoneBoxAgent.exe'
-$programs = Join-Path ([Environment]::GetFolderPath('Programs')) 'PhoneBox.lnk'
-$startup = Join-Path ([Environment]::GetFolderPath('Startup')) 'PhoneBox.lnk'
+$app = Join-Path $env:LOCALAPPDATA 'XDDocK\app'
+$exe = Join-Path $app 'XDDocKAgent.exe'
+$programs = Join-Path ([Environment]::GetFolderPath('Programs')) 'XDDocK.lnk'
+$startup = Join-Path ([Environment]::GetFolderPath('Startup')) 'XDDocK.lnk'
 $uninstallKey = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\{F4854D0A-0000-4AB6-A333-D4E0280DCB74}_is1'
 
 function Assert([bool]$ok, [string]$what) { if (-not $ok) { throw "FAILED: $what" } ; Write-Host "ok  $what" }
 function Install([string]$tasks, [string]$switch = 'TASKS') {
-    $log = Join-Path $env:TEMP 'phonebox-setup.log'
+    $log = Join-Path $env:TEMP 'xddock-setup.log'
     $p = Start-Process $setup -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', '/SP-', "/$switch=$tasks", "/LOG=$log" -Wait -PassThru
     # what Setup decided about the autostart task, in the CI log (it is the one thing that depends on Setup's own rules)
     if (Test-Path -LiteralPath $log) { Select-String -Path $log -Pattern 'autostart' | ForEach-Object { Write-Host "    setup log: $($_.Line.Trim())" } }
     Assert ($p.ExitCode -eq 0) "installer exit code $($p.ExitCode) is 0"
 }
 
-Get-Process PhoneBoxAgent -ErrorAction SilentlyContinue | Stop-Process -Force
+Get-Process XDDocKAgent -ErrorAction SilentlyContinue | Stop-Process -Force
 Install 'autostart'
-Assert (Test-Path -LiteralPath $exe) 'PhoneBoxAgent.exe is in %LOCALAPPDATA%\PhoneBox\app'
+Assert (Test-Path -LiteralPath $exe) 'XDDocKAgent.exe is in %LOCALAPPDATA%\XDDocK\app'
 Assert (Test-Path -LiteralPath (Join-Path $app 'THIRD-PARTY-NOTICES.txt')) 'the third-party notices are installed'
 Assert (Test-Path -LiteralPath $programs) 'the Start Menu shortcut exists'
 Assert (Test-Path -LiteralPath $startup) 'the Start-with-Windows shortcut exists (task chosen)'
@@ -58,10 +58,10 @@ Install '!autostart' 'MERGETASKS'
 Assert (-not (Test-Path -LiteralPath $startup)) '/MERGETASKS=!autostart on an upgrade removes the Start-with-Windows shortcut'
 
 # another folder is refused (uninstalling deletes the app folder, so /DIR must not be able to point at the settings)
-$other = Join-Path $env:TEMP 'phonebox-other-dir'
+$other = Join-Path $env:TEMP 'xddock-other-dir'
 $refused = Start-Process $setup -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', "/DIR=$other" -Wait -PassThru
 Assert ($refused.ExitCode -ne 0) "installing into another folder is refused (exit code $($refused.ExitCode))"
-Assert (-not (Test-Path -LiteralPath (Join-Path $other 'PhoneBoxAgent.exe'))) 'nothing was installed into the other folder'
+Assert (-not (Test-Path -LiteralPath (Join-Path $other 'XDDocKAgent.exe'))) 'nothing was installed into the other folder'
 
 # uninstall: the uninstaller copies itself to a temp folder and returns at once, so wait for the folder to go
 $unins = Get-ChildItem (Join-Path $app 'unins*.exe') | Select-Object -First 1

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-GitHub Copilot CLI -> PhoneBox: shows whether a Copilot CLI session is working, has finished its turn or needs your
+GitHub Copilot CLI -> XDDocK: shows whether a Copilot CLI session is working, has finished its turn or needs your
 attention, through the webhook API. Copilot CLI runs it from its hooks; see docs/COPILOT-CLI.md.
 
     copilot-cli-bridge.py working|finished|attention [--notify] [--check]
@@ -8,16 +8,16 @@ attention, through the webhook API. Copilot CLI runs it from its hooks; see docs
     --notify   also show a notification on the phone
     --check    for trying it by hand: report what happened and exit 1 on failure (hooks stay silent and exit 0)
 
-Only the state reaches PhoneBox, which shows how long ago it arrived. The hook input on stdin (prompt, folder, session)
+Only the state reaches XDDocK, which shows how long ago it arrived. The hook input on stdin (prompt, folder, session)
 is read and thrown away, never parsed. Only the Python standard library is used.
 
 Settings (environment variables):
-    PHONEBOX_URL                http://127.0.0.1:8765 (default; Windows, macOS, Linux, WSL2 with mirrored networking)
+    XDDOCK_URL                http://127.0.0.1:8765 (default; Windows, macOS, Linux, WSL2 with mirrored networking)
                                 or https://<windows-host>:8766 (WSL2 with NAT networking, through the Wi-Fi port)
-    PHONEBOX_WEBHOOK_KEY        the webhook key, needed for https only ...
-    PHONEBOX_WEBHOOK_KEY_FILE   ... or a file holding it (default ~/.config/phonebox/webhook-key)
-    PHONEBOX_CERT_SHA256        the SHA-256 fingerprint of the agent's certificate, needed for https
-    PHONEBOX_PUSH_KEY           the key of the pushed value (default copilot)
+    XDDOCK_WEBHOOK_KEY        the webhook key, needed for https only ...
+    XDDOCK_WEBHOOK_KEY_FILE   ... or a file holding it (default ~/.config/xddock/webhook-key)
+    XDDOCK_CERT_SHA256        the SHA-256 fingerprint of the agent's certificate, needed for https
+    XDDOCK_PUSH_KEY           the key of the pushed value (default copilot)
 """
 import hashlib, hmac, http.client, ipaddress, json, os, re, ssl, sys
 from pathlib import Path
@@ -43,25 +43,25 @@ def setting(name, default=""):
 
 
 def webhook_key():
-    key = setting("PHONEBOX_WEBHOOK_KEY")
+    key = setting("XDDOCK_WEBHOOK_KEY")
     if key:
         return key
     config = Path(setting("XDG_CONFIG_HOME", str(Path.home() / ".config")))
-    path = Path(setting("PHONEBOX_WEBHOOK_KEY_FILE", str(config / "phonebox" / "webhook-key"))).expanduser()
+    path = Path(setting("XDDOCK_WEBHOOK_KEY_FILE", str(config / "xddock" / "webhook-key"))).expanduser()
     try:
         key = path.read_text(encoding="utf-8").strip()
     except OSError:
         key = ""
     if not key:
-        raise BridgeError(f"https needs the webhook key: set PHONEBOX_WEBHOOK_KEY or put it in {path}")
+        raise BridgeError(f"https needs the webhook key: set XDDOCK_WEBHOOK_KEY or put it in {path}")
     return key
 
 
 def target():
-    url = urlsplit(setting("PHONEBOX_URL", "http://127.0.0.1:8765"))
+    url = urlsplit(setting("XDDOCK_URL", "http://127.0.0.1:8765"))
     host = url.hostname or ""
     if url.scheme not in ("http", "https") or not host or url.path not in ("", "/") or url.query or url.username:
-        raise BridgeError("PHONEBOX_URL must look like http://127.0.0.1:8765 or https://<windows-host>:8766")
+        raise BridgeError("XDDOCK_URL must look like http://127.0.0.1:8765 or https://<windows-host>:8766")
     port = url.port or (443 if url.scheme == "https" else 80)
     if url.scheme == "http":
         # Plain HTTP only reaches the agent on this machine, which needs no key; the key never travels unencrypted.
@@ -72,9 +72,9 @@ def target():
         if not loopback:
             raise BridgeError("other machines are reached over https (port 8766); http is for 127.0.0.1 only")
         return host, port, None, None
-    pin = re.sub(r"[\s:]", "", setting("PHONEBOX_CERT_SHA256")).lower()
+    pin = re.sub(r"[\s:]", "", setting("XDDOCK_CERT_SHA256")).lower()
     if not re.fullmatch(r"[0-9a-f]{64}", pin):
-        raise BridgeError("https needs PHONEBOX_CERT_SHA256: the fingerprint from http://127.0.0.1:8765/api/lan on the PC")
+        raise BridgeError("https needs XDDOCK_CERT_SHA256: the fingerprint from http://127.0.0.1:8765/api/lan on the PC")
     return host, port, pin, webhook_key()
 
 
@@ -94,7 +94,7 @@ def post(dest, path, body):
         der = conn.sock.getpeercert(binary_form=True) or b""
         if not hmac.compare_digest(hashlib.sha256(der).hexdigest(), pin):
             conn.close()
-            raise BridgeError(f"the certificate of {host}:{port} does not match PHONEBOX_CERT_SHA256; nothing was sent")
+            raise BridgeError(f"the certificate of {host}:{port} does not match XDDOCK_CERT_SHA256; nothing was sent")
         headers["Authorization"] = "Bearer " + key
     else:
         conn = http.client.HTTPConnection(host, port, timeout=TIMEOUT)
@@ -117,9 +117,9 @@ def main(argv):
             sys.stdin.buffer.read()
         if len(args) != 1 or args[0] not in STATES:
             raise BridgeError("usage: copilot-cli-bridge.py working|finished|attention [--notify] [--check]")
-        push_key = setting("PHONEBOX_PUSH_KEY", "copilot")
+        push_key = setting("XDDOCK_PUSH_KEY", "copilot")
         if not re.fullmatch(r"[A-Za-z0-9._-]{1,64}", push_key):
-            raise BridgeError("PHONEBOX_PUSH_KEY may only use letters, digits, '.', '_' and '-' (up to 64)")
+            raise BridgeError("XDDOCK_PUSH_KEY may only use letters, digits, '.', '_' and '-' (up to 64)")
         value, level = STATES[args[0]]
         dest = target()
         state = {"title": TITLE, "value": value, "level": level}
@@ -129,7 +129,7 @@ def main(argv):
         if notify:
             post(dest, "/api/notify", {"title": TITLE, "text": value, "level": level})
     except (BridgeError, OSError, ValueError, http.client.HTTPException) as e:
-        # A hook must never get in the way of Copilot CLI: when PhoneBox is not running, the hook just does nothing.
+        # A hook must never get in the way of Copilot CLI: when XDDocK is not running, the hook just does nothing.
         if check:
             print(f"copilot-cli-bridge: {e}", file=sys.stderr)
             return 1

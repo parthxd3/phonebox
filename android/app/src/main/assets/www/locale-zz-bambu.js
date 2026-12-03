@@ -1,4 +1,4 @@
-// PhoneBox interface translations for the Bambu Lab printer widget and its settings (docs/BAMBU.md). See
+// XDDocK interface translations for the Bambu Lab printer widget and its settings (docs/BAMBU.md). See
 // docs/DEVELOPMENT.md for the locale checks. Merged deeply into the other packs like locale-zz-night.js: a plain top-level
 // assign would replace whole language entries (check-release.py parses the literal below).
 function pbBambuMerge(prev, extra) {
@@ -13,7 +13,7 @@ function pbBambuMerge(prev, extra) {
   }
   return next;
 }
-window.PhoneBoxLocaleData = Object.assign(pbBambuMerge(window.PhoneBoxLocaleData || {}, {
+window.XDDocKLocaleData = Object.assign(pbBambuMerge(window.XDDocKLocaleData || {}, {
   "en": {
     "strings": {
       "s.bambu.title": "Bambu Lab printers",

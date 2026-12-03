@@ -1,4 +1,4 @@
-// PhoneBox interface translations for the GitHub widget's notification list. See docs/DEVELOPMENT.md for the locale checks.
+// XDDocK interface translations for the GitHub widget's notification list. See docs/DEVELOPMENT.md for the locale checks.
 // Merged deeply into the other packs: a plain top-level assign would replace whole language entries, and this file
 // loads last among the locale-*.js files.
 function pbGhNotesMerge(prev, extra) {
@@ -14,7 +14,7 @@ function pbGhNotesMerge(prev, extra) {
   }
   return next;
 }
-window.PhoneBoxLocaleData = Object.assign(pbGhNotesMerge(window.PhoneBoxLocaleData || {}, {
+window.XDDocKLocaleData = Object.assign(pbGhNotesMerge(window.XDDocKLocaleData || {}, {
   "en": {
     "strings": {
       "w.gh.notifications": "Notifications",

@@ -1,8 +1,8 @@
-# Renders the PhoneBox icon (same design as the Android launcher icon) as a multi-size .ico.
-# Usage: pwsh tools/make-icon.ps1  ->  agent/PhoneBox.Agent/phonebox.ico
+# Renders the XDDocK icon (same design as the Android launcher icon) as a multi-size .ico.
+# Usage: pwsh tools/make-icon.ps1  ->  agent/XDDocK.Agent/xddock.ico
 Add-Type -AssemblyName System.Drawing
-$outDir = Join-Path $PSScriptRoot '..\agent\PhoneBox.Agent'
-$out = Join-Path (Resolve-Path -LiteralPath $outDir).Path 'phonebox.ico'
+$outDir = Join-Path $PSScriptRoot '..\agent\XDDocK.Agent'
+$out = Join-Path (Resolve-Path -LiteralPath $outDir).Path 'xddock.ico'
 
 function New-RoundRect([float]$x, [float]$y, [float]$w, [float]$h, [float]$r) {
     $p = New-Object System.Drawing.Drawing2D.GraphicsPath

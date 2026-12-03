@@ -1,4 +1,4 @@
-// PhoneBox interface translations for WorkBuddy on the AI sessions widget: the verdict dot (main.js lightOf) and the
+// XDDocK interface translations for WorkBuddy on the AI sessions widget: the verdict dot (main.js lightOf) and the
 // two lines a WorkBuddy row can carry — how far its task list has got, and what its last turn changed.
 // See docs/DEVELOPMENT.md for the locale checks. Loaded before locale-zz-night.js, which must stay last.
 //
@@ -19,7 +19,7 @@ function pbWorkBuddyMerge(prev, extra) {
   }
   return next;
 }
-window.PhoneBoxLocaleData = Object.assign(pbWorkBuddyMerge(window.PhoneBoxLocaleData || {}, {
+window.XDDocKLocaleData = Object.assign(pbWorkBuddyMerge(window.XDDocKLocaleData || {}, {
   "tr": {
     "panel": {
       "All clear": "Her şey yolunda",

@@ -1,5 +1,5 @@
-// Draws the PhoneBox app icon (the Android launcher icon's monitor, bars and dot on a rounded dark tile, the shape macOS
-// expects: an 824 px tile centred in a 1024 px canvas) and writes packaging/macos/PhoneBox.icns. A Mac is needed for
+// Draws the XDDocK app icon (the Android launcher icon's monitor, bars and dot on a rounded dark tile, the shape macOS
+// expects: an 824 px tile centred in a 1024 px canvas) and writes packaging/macos/XDDocK.icns. A Mac is needed for
 // iconutil; the .icns is committed, so builds do not run this. Re-run it only when the artwork changes:
 //
 //   swift tools/make-macos-icon.swift            # from the repository root
@@ -59,8 +59,8 @@ func writePNG(_ image: CGImage, to path: String) {
     guard CGImageDestinationFinalize(destination) else { fatalError("could not write \(path)") }
 }
 
-let out = CommandLine.arguments.count > 1 ? CommandLine.arguments[1] : "packaging/macos/PhoneBox.icns"
-let iconset = NSTemporaryDirectory() + "PhoneBox-\(ProcessInfo.processInfo.processIdentifier).iconset"
+let out = CommandLine.arguments.count > 1 ? CommandLine.arguments[1] : "packaging/macos/XDDocK.icns"
+let iconset = NSTemporaryDirectory() + "XDDocK-\(ProcessInfo.processInfo.processIdentifier).iconset"
 try FileManager.default.createDirectory(atPath: iconset, withIntermediateDirectories: true)
 for (name, pixels) in [("icon_16x16", 16), ("icon_16x16@2x", 32), ("icon_32x32", 32), ("icon_32x32@2x", 64),
                        ("icon_128x128", 128), ("icon_128x128@2x", 256), ("icon_256x256", 256), ("icon_256x256@2x", 512),

@@ -21,10 +21,10 @@ android/.kotlin/
 # Build output
 dist/
 
-# iOS / Xcode: the project is generated from ios/PhoneBox/project.yml by XcodeGen
-ios/PhoneBox/PhoneBox.xcodeproj/
-ios/PhoneBox/Support/Info.plist
-ios/PhoneBox/build/
+# iOS / Xcode: the project is generated from ios/XDDocK/project.yml by XcodeGen
+ios/XDDocK/XDDocK.xcodeproj/
+ios/XDDocK/Support/Info.plist
+ios/XDDocK/build/
 DerivedData/
 
 # Local tooling / personal data
@@ -48,10 +48,6 @@ ui-test-report/
 tools/ui-tests/node_modules/
 tools/ui-tests/test-results/
 
-.wrongstack/
-!/.wrongstack/
-/.wrongstack/*
-!/.wrongstack/project.json
 
 
 *.log

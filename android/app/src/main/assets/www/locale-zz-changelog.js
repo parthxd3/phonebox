@@ -1,6 +1,6 @@
-// PhoneBox interface translations for the release notes dialog in Settings › Updates (#1090). See docs/DEVELOPMENT.md for the locale checks.
+// XDDocK interface translations for the release notes dialog in Settings › Updates (#1090). See docs/DEVELOPMENT.md for the locale checks.
 // Loads after locale-zz-night.js and uses its deep merge (check-release.py parses the literal below).
-window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData || {}, {
+window.XDDocKLocaleData = Object.assign(pbNightMerge(window.XDDocKLocaleData || {}, {
   "en": {
     "strings": {
       "s.updates.changelog": "See changelog",

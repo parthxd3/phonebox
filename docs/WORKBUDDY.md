@@ -1,9 +1,9 @@
 # WorkBuddy on the phone
 
-PhoneBox can show, for each [WorkBuddy](https://workbuddy.com) chat that the agent sees, how far its task list has
+XDDocK can show, for each [WorkBuddy](https://workbuddy.com) chat that the agent sees, how far its task list has
 got (`3/7`) and what its last turn changed (`3 files · +127 −40`). The agent reads each chat's own files under
 `~/.workbuddy` — task lists, change records and session status — and never asks WorkBuddy for anything, never opens
-`models.json`, and never sends anything back. The chat on the computer runs exactly as it does without PhoneBox.
+`models.json`, and never sends anything back. The chat on the computer runs exactly as it does without XDDocK.
 
 It is off by default. Two switches live under **Settings › General › WorkBuddy**: **Show WorkBuddy sessions**
 turns the rows on, and **Show task progress and what the last turn changed** adds the progress and
@@ -27,8 +27,7 @@ can see, and back when it stops.
 A row that is busy or unknown — for example, a chat whose status file does not say it has finished — does **not**
 show a finish or failed toast. The toast only fires when the WorkBuddy file carries a `status` or `outcome` of
 `completed`, `stopped` or `failed`. With WorkBuddy 5.11.3's files those fields are not written, so the rows say
-honestly that they are busy or unknown, and reliable finish detection has its own line on the
-[roadmap](ROADMAP.md#contributions-in-progress). When WorkBuddy writes such a state, the toast can fire from it without
+honestly that they are busy or unknown, and reliable finish detection is planned. When WorkBuddy writes such a state, the toast can fire from it without
 a second source of truth.
 
 ## What it does not do

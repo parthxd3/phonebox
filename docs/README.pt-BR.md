@@ -1,6 +1,6 @@
-<p align="center"><img src="../agent/PhoneBox.Agent/phonebox.ico" width="72" alt="PhoneBox"></p>
+<p align="center"><img src="../agent/XDDocK.Agent/xddock.ico" width="72" alt="XDDocK"></p>
 
-<h1 align="center">PhoneBox</h1>
+<h1 align="center">XDDocK</h1>
 
 <p align="center">
   <a href="../README.md">English</a> ·
@@ -33,11 +33,11 @@
 Estatísticas do PC, sessões de programação com IA, música e controles por toque via USB ou Wi-Fi.</p>
 
 <p align="center">
-  <a href="https://ersinkoc.github.io/phonebox/"><b>Experimente a demonstração ao vivo</b></a> ·
-  <a href="https://github.com/ersinkoc/phonebox/releases/latest"><b>Baixar</b></a>
+  <a href="https://parthxd3.github.io/phonebox/"><b>Experimente a demonstração ao vivo</b></a> ·
+  <a href="https://github.com/parthxd3/phonebox/releases/latest"><b>Baixar</b></a>
 </p>
 
-<p align="center"><img src="hero-0.6.png" width="900" alt="PhoneBox mostrando as páginas de automação, home e planner em três telefones Android"></p>
+<p align="center"><img src="hero-0.6.png" width="900" alt="XDDocK mostrando as páginas de automação, home e planner em três telefones Android"></p>
 
 ## O que você pode fazer
 
@@ -47,7 +47,7 @@ Estatísticas do PC, sessões de programação com IA, música e controles por t
 - Mostrar relógios, tempo, calendários, notas, mídia e controles Home Assistant.
 - Monte páginas e widgets no editor visual e visualize as mudanças antes de salvar.
 
-<p align="center"><a href="tour-0.6.mp4"><img src="tour-0.6.gif" width="780" alt="PhoneBox tour mostrando notificações, solicitações de permissão e troca automática de página"></a><br>
+<p align="center"><a href="tour-0.6.mp4"><img src="tour-0.6.gif" width="780" alt="XDDocK tour mostrando notificações, solicitações de permissão e troca automática de página"></a><br>
 <sub>Dados de demonstração: notificações, solicitações de permissão e troca automática de página. <a href="tour-0.6.mp4">Assista ao MP4</a></sub></p>
 
 ## Quick start
@@ -59,13 +59,13 @@ Use um telefone Android 5.0 ou posterior (recomenda-se o Android 6 ou posterior)
 No Windows 10/11 x64, execute o comando abaixo no PowerShell.
 
 ```powershell
-irm https://raw.githubusercontent.com/ersinkoc/phonebox/main/setup.ps1 | iex
+irm https://raw.githubusercontent.com/parthxd3/phonebox/main/setup.ps1 | iex
 ```
 
 No Linux ou macOS, execute o comando abaixo com seu usuário normal.
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/ersinkoc/phonebox/main/setup.sh | bash
+curl -fsSL https://raw.githubusercontent.com/parthxd3/phonebox/main/setup.sh | bash
 ```
 
 O instalador verifica a soma de verificação da versão e abre a página de configurações. Ele também pode instalar o aplicativo do celular via USB. Execute-o novamente para atualizar ou reparar a instalação, mantendo configurações e pareamentos.
@@ -79,7 +79,7 @@ Abra a página de configurações na bandeja Windows ou visite o endereço abaix
 
 ## Privacidade e segurança
 
-O PhoneBox conecta o celular e o computador diretamente. Ele dispensa conta e não envia telemetria. Alguns widgets opcionais se conectam aos serviços que você configurar.
+O XDDocK conecta o celular e o computador diretamente. Ele dispensa conta e não envia telemetria. Alguns widgets opcionais se conectam aos serviços que você configurar.
 
 ## Documentação
 
@@ -93,4 +93,4 @@ O PhoneBox conecta o celular e o computador diretamente. Ele dispensa conta e n�
 
 ## Licença
 
-[PhoneBox é lançado sob a licença MIT.](../LICENSE)
+[XDDocK é lançado sob a licença MIT.](../LICENSE)
