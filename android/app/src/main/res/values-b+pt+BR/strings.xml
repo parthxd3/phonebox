@@ -53,4 +53,8 @@
     <string name="bridge_last_failed">A última notificação não chegou ao Mac; ela é mantida por dois minutos</string>
     <string name="bridge_access_idle">O acesso às notificações está permitido, mas o Android ainda não iniciou o receptor. Abra esta tela de novo ou confira a configuração de bateria do XDDocK.</string>
     <string name="no_clock_app">Nenhum app de relógio encontrado</string>
+    <string name="update_permission_title">Permitir atualizações pelo computador?</string>
+    <string name="update_permission_message">O XDDocK pode se atualizar pelo computador pareado, sem cabo. O Android precisa que você permita uma vez que o XDDocK instale apps.</string>
+    <string name="update_permission_open">Abrir configurações</string>
+    <string name="update_done">O XDDocK foi atualizado. Toque para abrir.</string>
 </resources>

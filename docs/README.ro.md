@@ -39,14 +39,6 @@ Windows, Linux și macOS. Fără root, fără cont XDDocK și fără serviciu cl
   <a href="#pornire-rapidă"><b>Pornire rapidă</b></a>
 </p>
 
-<p align="center">
-  <a href="https://github.com/parthxd3/phonebox/actions/workflows/build.yml"><img src="https://github.com/parthxd3/phonebox/actions/workflows/build.yml/badge.svg" alt="Build status"></a>
-  <a href="https://github.com/parthxd3/phonebox/releases/latest"><img src="https://img.shields.io/github/v/release/parthxd3/phonebox?label=release" alt="Latest release"></a>
-  <img src="https://img.shields.io/badge/Windows%20%C2%B7%20Linux%20%C2%B7%20macOS-.NET%2010-512bd4" alt="Windows, Linux, macOS; .NET 10">
-  <img src="https://img.shields.io/badge/Android-5%2B-3ddc84" alt="Android 5+">
-  <a href="../LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license"></a>
-</p>
-
 <p align="center"><img src="hero-0.6.png" width="900" alt="XDDocK on three phones showing automation, home and planner pages"><br>
 <sub>Exemple de layout-uri cu date demo.</sub></p>
 
@@ -192,19 +184,6 @@ Linux cu musl (de exemplu Alpine) nu are build publicat. Vezi [tabelul complet d
 
 [Suplimentele pentru UMIDIGI BISON](../extras/umidigi-bison) conțin optimizarea reversibilă, fără root, folosită pe telefonul inițial de dezvoltare.
 
-## Extensii din comunitate
-
-Extensiile sunt scrise și întreținute de autorii lor. XDDocK nu le verifică și nu le distribuie. Ele rulează cu propriile tale
-drepturi pe computer și pot modifica setările XDDocK prin `PUT /api/settings`, așa că citește ce face o extensie
-înainte să o instalezi.
-
-| Extensie                                                                                       | Ce face                                                                                                                                           | Ce trimite în afara PC-ului                                                                                                                                                                                                                                                                                                                                                                       |
-| ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [XDDocK Games Tab](https://github.com/lucasaz/xddock-games-tab) (Windows)                  | O pagină Games cu FPS în timp real, coperți și timp de joc, prin API-ul push și un widget Custom HTML                                                     | Numele pachetelor aplicațiilor Store / Xbox, împreună cu limba de afișare și regiunea Windows, către catalogul Microsoft Store (`displaycatalog.mp.microsoft.com`); ID-urile aplicațiilor jocurilor Steam către magazinul Steam (`store.steampowered.com`), pentru adresa copertei; telefonul încarcă imaginile copertelor de pe serverele de imagini Microsoft și Steam, al căror URL conține ID-ul aplicației Steam a jocului |
-| [XDDocK for GNOME](https://github.com/Gabrielmororo180/xddock-gnome) (Linux, GNOME)        | CPU și cota sesiunii Claude în bara de sus GNOME; un clic deschide panoul, cu file de pagini, chiar sub ea. Funcționează și ca widget de desktop  | Nimic propriu; panoul pe care îl deschide face aceleași cereri ca pe telefon, de exemplu vremea de la `api.open-meteo.com` (vezi [PRIVACY.md](../PRIVACY.md))                                                                                                                                                                                                                                        |
-| [Xddock Keyboard Addon](https://github.com/Ultraalmir/Keyboard-Addon-for-XDDocK) (Windows) | Scurtături globale de tastatură pentru navigarea directă între pagini, plus comenzi Următoarea / Anterioara și un panou de setări în bara de sistem | Nimic; apelează doar agentul local pe `127.0.0.1`                                                                                                                                                                                                                                                                                                                                                 |
-| [XDDocK Spellbox](https://github.com/OtosanX/xddock-spellbox) (Windows) | O aplicație însoțitoare și un add-on WoW Forever: vrăji, bare de acțiuni, macrocomenzi, obiecte și comenzi pentru animale pe panou, prin API-ul push și un widget Custom HTML | Datele personajului și ale barelor de acțiuni, etichetele lansatorului și imaginile adăugate de tine, doar către panourile XDDocK asociate; niciun alt server |
-
 ## Securitate și confidențialitate
 
 Serverul de setări de pe desktop ascultă pe `127.0.0.1:8765`. Prin USB, telefonul ajunge la agent prin `adb reverse` pe un port
@@ -234,12 +213,6 @@ python tools/demo-server.py
 Deschide <http://127.0.0.1:8790/panel/> sau <http://127.0.0.1:8790/settings/>.
 Vezi [comenzile de dezvoltare](DEVELOPMENT.md#development) pentru rularea agentului, compilarea APK-ului și testarea modificărilor.
 Contribuțiile sunt binevenite; începe cu [CONTRIBUTING.md](../CONTRIBUTING.md).
-
-## Mulțumiri
-
-Persoane care au testat XDDocK pe propriul hardware:
-
-- [anandyakshit](https://github.com/anandyakshit): suport pentru Android 7, pe un telefon cu Android 7.1.1.
 
 ## Licență
 

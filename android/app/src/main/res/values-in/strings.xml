@@ -51,4 +51,8 @@
     <string name="bridge_last_failed">Notifikasi terakhir tidak sampai ke Mac; disimpan selama dua menit</string>
     <string name="bridge_access_idle">Akses notifikasi diizinkan, tetapi Android belum memulai pendengarnya. Buka layar ini lagi, atau periksa pengaturan baterai XDDocK.</string>
     <string name="no_clock_app">Aplikasi jam tidak ditemukan</string>
+    <string name="update_permission_title">Izinkan pembaruan dari komputer Anda?</string>
+    <string name="update_permission_message">XDDocK dapat memperbarui dirinya dari komputer yang dipasangkan, tanpa kabel. Android meminta Anda mengizinkan XDDocK memasang aplikasi satu kali.</string>
+    <string name="update_permission_open">Buka setelan</string>
+    <string name="update_done">XDDocK telah diperbarui. Ketuk untuk membuka.</string>
 </resources>

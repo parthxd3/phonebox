@@ -51,4 +51,8 @@
     <string name="bridge_last_failed">La dernière notification n\'a pas atteint le Mac ; elle est conservée deux minutes</string>
     <string name="bridge_access_idle">L\'accès aux notifications est autorisé, mais Android n\'a pas encore démarré l\'écouteur. Rouvrez cet écran ou vérifiez le réglage de batterie de XDDocK.</string>
     <string name="no_clock_app">Aucune app d\'horloge trouvée</string>
+    <string name="update_permission_title">Autoriser les mises à jour depuis votre ordinateur ?</string>
+    <string name="update_permission_message">XDDocK peut se mettre à jour depuis votre ordinateur associé, sans câble. Android vous demande d\'autoriser une fois XDDocK à installer des applications.</string>
+    <string name="update_permission_open">Ouvrir les paramètres</string>
+    <string name="update_done">XDDocK a été mis à jour. Touchez pour ouvrir.</string>
 </resources>

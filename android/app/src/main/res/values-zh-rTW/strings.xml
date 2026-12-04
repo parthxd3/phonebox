@@ -51,4 +51,8 @@
     <string name="bridge_last_failed">最近一則通知未能送達 Mac；它會保留兩分鐘</string>
     <string name="bridge_access_idle">已允許通知存取權，但 Android 尚未啟動監聽服務。請再次開啟此畫面，或檢查 XDDocK 的電池設定。</string>
     <string name="no_clock_app">找不到時鐘 App</string>
+    <string name="update_permission_title">允許從電腦更新？</string>
+    <string name="update_permission_message">XDDocK 可以從已配對的電腦自行更新，不需要傳輸線。Android 需要您允許一次 XDDocK 安裝應用程式。</string>
+    <string name="update_permission_open">開啟設定</string>
+    <string name="update_done">XDDocK 已更新。輕觸即可開啟。</string>
 </resources>

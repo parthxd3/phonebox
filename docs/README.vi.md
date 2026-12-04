@@ -39,14 +39,6 @@ Windows, Linux và macOS. Không cần root, tài khoản XDDocK hay dịch vụ
   <a href="#bắt-đầu-nhanh"><b>Bắt đầu nhanh</b></a>
 </p>
 
-<p align="center">
-  <a href="https://github.com/parthxd3/phonebox/actions/workflows/build.yml"><img src="https://github.com/parthxd3/phonebox/actions/workflows/build.yml/badge.svg" alt="Trạng thái bản dựng"></a>
-  <a href="https://github.com/parthxd3/phonebox/releases/latest"><img src="https://img.shields.io/github/v/release/parthxd3/phonebox?label=release" alt="Bản phát hành mới nhất"></a>
-  <img src="https://img.shields.io/badge/Windows%20%C2%B7%20Linux%20%C2%B7%20macOS-.NET%2010-512bd4" alt="Windows, Linux, macOS; .NET 10">
-  <img src="https://img.shields.io/badge/Android-5%2B-3ddc84" alt="Android 5+">
-  <a href="../LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="Giấy phép MIT"></a>
-</p>
-
 <p align="center"><img src="hero-0.6.png" width="900" alt="XDDocK trên ba chiếc điện thoại hiển thị các trang tự động hóa, trang chủ và lập kế hoạch"><br>
 <sub>Các bố cục ví dụ với dữ liệu demo.</sub></p>
 
@@ -183,22 +175,6 @@ Linux musl (như Alpine) không có bản dựng phát hành. Xem [bảng tươn
 
 Các [tiện ích bổ sung cho UMIDIGI BISON](../extras/umidigi-bison) chứa bản tinh chỉnh có thể hoàn tác, không cần root, từng được dùng trên chiếc điện thoại phát triển gốc.
 
-## Tiện ích cộng đồng
-
-Các tiện ích bổ sung do chính tác giả của chúng viết và bảo trì. XDDocK không review cũng không phân phối chúng. Chúng chạy bằng
-quyền của chính bạn trên máy tính và có thể thay đổi cài đặt XDDocK thông qua `PUT /api/settings`, vì vậy hãy đọc kỹ tiện ích đó làm gì
-trước khi cài. `GET /api/settings` không trả về khóa và token cho chúng, nhưng đó không phải là một cơ chế đăng nhập: một chương trình trên
-máy tính của bạn có thể giả dạng trang cài đặt.
-
-| Tiện ích bổ sung | Chức năng | Những gì nó gửi ra ngoài PC |
-|---|---|---|
-| [XDDocK Games Tab](https://github.com/lucasaz/xddock-games-tab) (Windows) | Một trang Trò chơi với FPS trực tiếp, ảnh bìa và thời gian chơi, thông qua push API và một widget HTML tùy chỉnh | Tên gói của các ứng dụng Store / Xbox, kèm ngôn ngữ hiển thị và khu vực của Windows, gửi tới danh mục Microsoft Store (`displaycatalog.mp.microsoft.com`); ID ứng dụng của các trò chơi Steam gửi tới cửa hàng Steam (`store.steampowered.com`) để lấy địa chỉ ảnh bìa; điện thoại tải ảnh bìa từ các máy chủ hình ảnh của Microsoft và của Steam, mà URL của Steam chứa ID ứng dụng Steam của trò chơi |
-| [XDDocK for GNOME](https://github.com/Gabrielmororo180/xddock-gnome) (Linux, GNOME) | CPU và hạn mức phiên Claude trên thanh trên cùng của GNOME; một cú nhấp chuột sẽ mở bảng điều khiển, với các tab trang, ngay bên dưới nó. Cũng hoạt động như một widget trên màn hình nền | Không có gì của riêng nó; bảng điều khiển mà nó mở gửi các yêu cầu giống như trên điện thoại, chẳng hạn như dữ liệu thời tiết từ `api.open-meteo.com` (xem [PRIVACY.md](../PRIVACY.md)) |
-| [Xddock Keyboard Addon](https://github.com/Ultraalmir/Keyboard-Addon-for-XDDocK) (Windows) | Phím tắt bàn phím toàn cục để điều hướng trang trực tiếp, cùng các nút điều khiển Tiếp / Trước và một bảng cài đặt trên khay hệ thống | Không có gì; nó chỉ gọi agent cục bộ tại `127.0.0.1`|
-| [XDDocK Spellbox](https://github.com/OtosanX/xddock-spellbox) (Windows) | Một ứng dụng đi kèm và một add-on cho WoW Forever: phép thuật, thanh hành động, macro, vật phẩm và điều khiển thú cưng trên bảng điều khiển, thông qua push API và một widget HTML tùy chỉnh | Dữ liệu nhân vật và thanh hành động, nhãn launcher và hình ảnh bạn thêm vào, chỉ gửi tới các bảng điều khiển XDDocK đã ghép nối của bạn; không gửi tới máy chủ nào khác |
-| [DeskPane](https://github.com/tomarai85/deskpane) (iPhone, iOS 15+) | Một ứng dụng iPhone không chính thức được dựng từ ứng dụng iOS đi kèm trong [ios/XDDocK](../ios/XDDocK/README.md), với giao diện đậm chất iOS, do tác giả của nó dựng và ký, không phải XDDocK; có [bản beta TestFlight](https://testflight.apple.com/join/9BQYYgP9) cho những người không tự dựng bằng Xcode (bản thân TestFlight cần iOS 16 trở lên) | Không có gì của riêng nó; bảng điều khiển gửi các yêu cầu giống như trong ứng dụng Android, chẳng hạn như dữ liệu thời tiết từ `api.open-meteo.com` (xem [PRIVACY.md](../PRIVACY.md)). TestFlight gửi báo cáo sự cố, dữ liệu sử dụng như số phiên và số lượt cài đặt, cùng phản hồi bạn chọn gửi, tới Apple và nhà phát triển |
-| [XDDocK Reminders](https://github.com/Varucard/xddock-reminders) (Windows) | Lời nhắc và báo thức được viết trong một ghi chú trên bảng điều khiển và hiển thị dưới dạng thông báo XDDocK, thông qua push API cùng các widget Note, Pushed value và HTML tùy chỉnh. Nó thêm một trang và hai phím tắt vào cài đặt XDDocK, một lối tắt trên màn hình nền để mở cửa sổ quản lý lời nhắc từ máy tính, một lối tắt Startup kèm tiến trình PowerShell chạy nền, một tác vụ Task Scheduler cho mỗi lời nhắc, và một bản sao của `config.json` (có thể chứa các khóa XDDocK của bạn) trong thư mục của nó; trình gỡ cài đặt của nó sẽ xóa tất cả những thứ đó | Không có gì; nó chỉ gọi agent cục bộ tại `127.0.0.1` |
-
 ## Bảo mật & quyền riêng tư
 
 Máy chủ cài đặt trên máy tính lắng nghe tại `127.0.0.1:8765`. USB truy cập tới agent qua `adb reverse` trên một cổng loopback
@@ -228,12 +204,6 @@ python tools/demo-server.py
 Mở <http://127.0.0.1:8790/panel/> hoặc <http://127.0.0.1:8790/settings/>.
 Xem [các lệnh phát triển](DEVELOPMENT.md#development) để chạy agent, dựng APK và kiểm thử thay đổi.
 Rất hoan nghênh đóng góp; hãy bắt đầu với [CONTRIBUTING.md](../CONTRIBUTING.md).
-
-## Lời cảm ơn
-
-Những người đã thử nghiệm XDDocK trên phần cứng của chính họ:
-
-- [anandyakshit](https://github.com/anandyakshit): hỗ trợ Android 7, trên một chiếc điện thoại Android 7.1.1.
 
 ## Giấy phép
 

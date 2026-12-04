@@ -7,17 +7,17 @@
 <link rel="icon" href="/favicon.ico">
 <style>
 :root {
-  --bg: #f4f5f7; --panel: #ffffff; --panel-2: #f8f9fb; --line: #e3e6eb; --text: #14171c; --muted: #6b7280;
-  --accent: #0f9d8a; --accent-ink: #ffffff; --danger: #dc2626; --ok: #16a34a; --warn: #d97706;
+  --bg: #fafafa; --panel: #ffffff; --panel-2: #f4f4f5; --line: #e4e4e7; --text: #171717; --muted: #5f5f66;
+  --accent: #7c3aed; --accent-ink: #ffffff; --danger: #dc2626; --ok: #16a34a; --warn: #b45309;
   --shadow: 0 1px 2px rgba(0,0,0,.05), 0 4px 16px rgba(0,0,0,.04);
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
-  :root { --bg: #0c0e12; --panel: #14171d; --panel-2: #1a1e25; --line: #262b34; --text: #e8ecf1; --muted: #8a94a3;
-    --accent: #2dd4bf; --accent-ink: #062b26; --shadow: none; color-scheme: dark; }
+  :root { --bg: #141415; --panel: #19191b; --panel-2: #232325; --line: #2c2c2f; --text: #ededed; --muted: #a1a1a6;
+    --accent: #a78bfa; --accent-ink: #17132b; --danger: #f0686c; --ok: #4cc38a; --warn: #e5a23c; --shadow: none; color-scheme: dark; }
 }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.45 "Segoe UI", system-ui, sans-serif; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.45 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
 button, input, select, textarea { font: inherit; color: inherit; }
 header {
   position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 14px;
@@ -25,11 +25,11 @@ header {
   border-bottom: 1px solid var(--line);
 }
 header img { width: 28px; height: 28px; }
-header h1 { font-size: 17px; margin: 0; font-weight: 650; }
+header h1 { font-size: 17px; margin: 0; font-weight: 600; }
 header .ver { color: var(--muted); font-size: 12px; }
 .pill { font-size: 12px; padding: 4px 10px; border-radius: 99px; background: var(--panel-2); border: 1px solid var(--line); display: inline-flex; gap: 6px; align-items: center; }
 .pill i { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
-.pill.on i { background: var(--ok); box-shadow: 0 0 6px var(--ok); }
+.pill.on i { background: var(--ok); }
 .spacer { flex: 1; }
 .btn { border: 1px solid var(--line); background: var(--panel); padding: 7px 14px; border-radius: 9px; cursor: pointer; white-space: nowrap; }
 .btn:hover { border-color: color-mix(in srgb, var(--accent) 50%, var(--line)); }
@@ -114,13 +114,13 @@ input:focus, select:focus, textarea:focus { border-color: var(--accent); }
 [dir="rtl"] input[type="url"], [dir="rtl"] input[type="number"], [dir="rtl"] code { direction: ltr; unicode-bidi: isolate; }
 .canvas { position: relative; aspect-ratio: 752 / 333; display: grid; grid-template-columns: repeat(12, 1fr); grid-template-rows: repeat(6, 1fr); gap: 6px; touch-action: none; }
 .canvas .cell { border-radius: 6px; background: rgba(255,255,255,.035); }
-.wb { position: relative; z-index: 1; border-radius: 10px; background: #1a2230; border: 1.5px solid #2c3647; color: #e8ecf1; cursor: grab; overflow: hidden; display: flex; container-type: size; }
+.wb { position: relative; z-index: 1; border-radius: 10px; background: #232325; border: 1.5px solid #343437; color: #ededed; cursor: grab; overflow: hidden; display: flex; container-type: size; }
 .wb:active { cursor: grabbing; }
 .wb.sel { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent); z-index: 2; }
 .wb-in { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 4px; gap: 1px; pointer-events: none; }
 .wb-ico { font-size: clamp(14px, 30cqmin, 34px); line-height: 1.1; }
 .wb b { font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
-.wb small { font-size: 11px; color: #94a3b8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.wb small { font-size: 11px; color: #a1a1a6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
 @container (max-height: 52px) { .wb small { display: none; } }
 @container (max-height: 36px) { .wb b { display: none; } }
 .rz { position: absolute; right: 0; bottom: 0; width: 16px; height: 16px; cursor: nwse-resize; background: linear-gradient(135deg, transparent 50%, var(--accent) 50%); border-bottom-right-radius: 8px; opacity: .7; }
@@ -146,6 +146,17 @@ textarea { width: 100%; resize: vertical; }
 .pair-qr { flex: 1 1 260px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
 .pair-qr img { width: min(260px, 100%); aspect-ratio: 1; background: #fff; border-radius: 12px; padding: 6px; }
 .pair-qr.expired img { opacity: .15; }
+.pair-qr { background: var(--panel-2); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+.connect-lead { margin: 0 0 16px; max-width: 60ch; color: var(--muted); }
+.connect-wait { display: flex; align-items: center; gap: 8px; margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+.connect-wait i { width: 8px; height: 8px; border-radius: 50%; background: var(--warn); flex: none; }
+.connect-done { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; padding: 32px 16px 16px; }
+.connect-done i { width: 12px; height: 12px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 4px color-mix(in srgb, var(--ok) 22%, transparent); margin-bottom: 8px; }
+.connect-done h3 { margin: 0; font-size: 18px; font-weight: 600; }
+.connect-usb { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 12px; font-size: 13px; }
+.connect-usb summary { cursor: pointer; color: var(--muted); }
+.connect-usb summary:hover { color: var(--text); }
+.connect-usb ol { margin: 8px 0 0; padding-inline-start: 20px; color: var(--muted); display: grid; gap: 4px; }
 .modal-box { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; width: min(1000px, 100%); max-height: 90vh; overflow-y: auto; }
 .changelog { overflow-wrap: anywhere; }
 .changelog h4 { margin: 18px 0 6px; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
@@ -204,7 +215,7 @@ table.items td.val { font-family: Consolas, monospace; font-size: 12px; max-widt
 .deck { display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
 .key {
   position: relative; aspect-ratio: 1.75; border-radius: 14px; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
-  background: linear-gradient(160deg, color-mix(in srgb, var(--k) 28%, #11151b), #11151b); color: #eef2f6;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--k) 28%, #0f0f10), #0f0f10); color: #eef2f6;
   border: 2px solid color-mix(in srgb, var(--k) 45%, transparent); user-select: none;
 }
 .key .ki { font-size: 26px; line-height: 1; }
@@ -393,7 +404,7 @@ input, select, textarea {
 nav a { border: 1px solid transparent; padding: 10px 12px; }
 .ptab { min-height: 40px; }
 .ptab:active { background: var(--panel-2); }
-.wb:hover:not(.sel) { border-color: color-mix(in srgb, var(--accent) 55%, #2c3647); }
+.wb:hover:not(.sel) { border-color: color-mix(in srgb, var(--accent) 55%, #343437); }
 .key:hover:not(.sel):not(.add) { border-color: color-mix(in srgb, var(--k) 75%, transparent); }
 .key.add:hover { color: var(--text); border-color: var(--accent); }
 .rz { width: 20px; height: 20px; }
@@ -554,6 +565,7 @@ body.solo #general > h2, body.solo #general > .lead { display: none; }
   <select id="langSel" data-i18n-title="lang.label" title="Language" aria-label="Language" style="padding:5px 8px;border-radius:8px;border:1px solid var(--line);background:var(--panel-2);color:var(--text);font-size:12.5px;max-width:160px"></select>
   <span class="dirty" role="status" data-i18n-title="s.unsavedChanges" title="Unsaved changes"><i class="dirty-dot"></i><span data-i18n="s.unsavedChanges">Unsaved changes</span></span>
   <button class="btn primary" id="restartBtn" hidden title="Wi-Fi settings change after a restart" data-i18n="s.restartApply" data-i18n-title="s.restartApplyTitle">Restart to apply</button>
+  <button class="btn" id="connectBtn" data-i18n="s.connect.btn">Connect a phone</button>
   <button class="btn" id="openPhone" data-i18n="s.openOnPhone">Open on phone</button>
   <button class="btn" id="revert" disabled data-i18n="s.revert">Revert</button>
   <button class="btn primary" id="save" disabled data-i18n="s.save">Save</button>
@@ -1183,11 +1195,7 @@ body.solo #general > h2, body.solo #general > .lead { display: none; }
       <div class="card" data-status="lan.enabled" data-area="system">
         <h3 data-i18n="s.wifi.title">Wi-Fi &amp; Tailscale</h3>
         <div class="row" style="margin-bottom:8px"><label class="switch"><input type="checkbox" data-bind="lan.enabled"><span></span></label> <span data-i18n="s.wifi.enable">Let the phone connect without the USB cable</span></div>
-        <p class="hint" style="margin:0 0 12px" data-i18n-html="s.wifi.lead">Pair a phone by plugging it in once over USB after turning this on (and restarting), or without a cable:
-          <b>Pair a phone over Wi-Fi</b> shows a QR code to scan with the phone's camera.
-          The phone then talks HTTPS to this PC, trusts only this PC's certificate and has to present a secret key.
-          The phone and this PC must be on the same network &mdash; or both on <a href="https://tailscale.com" target="_blank" rel="noopener">Tailscale</a>, which also works from another place or across separate Wi-Fi networks.
-          Windows Firewall asks once &mdash; allow it (tick the network type Tailscale uses, too).</p>
+        <p class="hint" style="margin:0 0 12px" data-i18n="s.connect.cardLead">Connect a phone shows two QR codes to scan with the phone, and turns this on for you. The phone and this computer must be on the same network, or both on Tailscale.</p>
         <div class="grid2">
           <div class="field"><label data-i18n="s.wifi.port">Port</label><input type="number" min="1024" max="65535" data-bind="lan.port" data-type="int"></div>
           <div class="field"><label data-i18n="s.wifi.addresses">Addresses offered to the phone</label><div id="lanHosts" class="hint">—</div></div>
@@ -1200,6 +1208,13 @@ body.solo #general > h2, body.solo #general > .lead { display: none; }
         <p class="hint" style="margin:0 0 12px"><span data-i18n="s.upd.checksBefore">Checks</span> <span id="updRepo"></span> <span data-i18n="s.upd.checksAfter">on GitHub every 6 hours. The phone app is installed over USB without a prompt on the phone; the agent replaces its own files and restarts.</span></p>
         <dl id="updInfo"></dl>
         <div class="row" style="margin-top:12px"><button class="btn" id="updCheck" data-i18n="s.updates.check">Check now</button><button class="btn" id="updChangelog" data-i18n="s.updates.changelog">See changelog</button><button class="btn primary" id="updApply" hidden data-i18n="s.updates.apply">Update now</button><span class="hint" id="updState"></span></div>
+      </div>
+      <div class="card" data-status="updates.phoneWireless" data-area="system">
+        <h3 data-i18n="s.appupd.title">Phone app updates</h3>
+        <div class="row" style="margin-bottom:8px"><label class="switch"><input type="checkbox" data-bind="updates.phoneWireless"><span></span></label> <span data-i18n="s.appupd.auto">Phones install app updates from this computer by themselves</span></div>
+        <p class="hint" style="margin:0 0 12px" data-i18n="s.appupd.hint">Works over Wi-Fi and USB, with no cable or USB debugging needed. The first time, the phone asks you to allow XDDocK to install apps. The file must be signed with the same key as the app on the phone.</p>
+        <dl id="appUpdInfo"></dl>
+        <div class="row" style="margin-top:12px"><button class="btn primary" id="appUpdSend" data-i18n="s.appupd.send">Send to phone now</button><button class="btn" id="appUpdChoose" data-i18n="s.appupd.choose">Choose APK file</button><button class="btn" id="appUpdRemove" hidden data-i18n="s.appupd.remove">Remove chosen file</button><input type="file" id="appUpdFile" accept=".apk,application/vnd.android.package-archive" hidden></div>
       </div>
     </section>
 
@@ -2763,7 +2778,7 @@ function optionField(w, o, onValChange) {
       const FRAME_SETTING = ['http:', '  use_x_frame_options: false'].join('\n');
       const link = (href, text) => h('a', { href, target: '_blank', rel: 'noopener' }, text);
       const needs = h('ul', { style: { margin: '4px 0', paddingLeft: '18px' } },
-        h('li', {}, link('https://github.com/dancho12/ha-xddock-embed', 'XDDocK embed'), ' — ', t('s.hadash.embedWhat')),
+        h('li', {}, link('https://github.com/dancho12/ha-phonebox-embed', 'XDDocK embed'), ' — ', t('s.hadash.embedWhat')),
         h('li', {}, link('https://github.com/NemesisRE/kiosk-mode', 'kiosk-mode'), ' — ', t('s.hadash.kioskWhat')),
         h('li', {}, h('pre', { style: { margin: '2px 0', userSelect: 'all' } }, FRAME_SETTING), t('s.hadash.frameWhat')));
       return field(h('div', { class: 'row', style: { gap: '8px' } }, select, h('button', { class: 'btn sm', onclick: load }, t('s.js.refresh'))), custom, status, opens,
@@ -2990,8 +3005,33 @@ async function pairOverWifi() {
   try { r = await (await fetch('/api/pair/start', { method: 'POST' })).json(); } catch (_) { toast(t('s.js.pairFailed'), true); return; }
   const cancel = () => fetch('/api/pair/cancel?attempt=' + encodeURIComponent(r.attempt), { method: 'POST' }).catch(() => {});
   if (mine !== pairAttempt) { if (r.enabled) cancel(); return; } // started again meanwhile
+  const usbHelp = () => h('details', { class: 'connect-usb' },
+    h('summary', {}, t('s.connect.usb')),
+    h('ol', {}, h('li', {}, t('s.connect.usb1')), h('li', {}, t('s.connect.usb2')), h('li', {}, t('s.connect.usb3'))));
   if (!r.enabled) {
-    toast(t(r.configured ? 's.wifi.restartFirst' : 's.wifi.turnOnFirst'), true);
+    // Wi-Fi pairing is off, or on but waiting for a restart: do both for the user and come back to the QR codes
+    const go = h('button', { class: 'btn primary', onclick: async () => {
+      go.classList.add('busy');
+      if (!r.configured) {
+        cfg.lan = { ...(cfg.lan || {}), enabled: true };
+        if (!(await save())) { go.classList.remove('busy'); return; }
+      } else if (!$('save').disabled && !(await save())) { go.classList.remove('busy'); return; }
+      try { sessionStorage.setItem('xd-connect', '1'); } catch (_) {}
+      try { await fetch('/api/restart', { method: 'POST' }); } catch (_) {}
+      const started = Date.now();
+      const wait = async () => {
+        try { await fetch('/api/info', { cache: 'no-store' }); location.reload(); }
+        catch (_) { if (Date.now() - started < 30000) setTimeout(wait, 1000); else { go.classList.remove('busy'); toast(t('s.js.agentGone'), true); } }
+      };
+      setTimeout(wait, 1500);
+    } }, t('s.connect.turnOn'));
+    $('modalBody').replaceChildren(
+      h('h3', {}, t('s.connect.wifiOffTitle')),
+      h('p', { class: 'connect-lead' }, t('s.connect.wifiOffText')),
+      h('p', { class: 'connect-lead' }, t('s.connect.firewall')),
+      h('div', { class: 'row' }, go),
+      usbHelp());
+    $('modal').hidden = false;
     return;
   }
   const svg = (markup) => 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(markup)));
@@ -3009,16 +3049,27 @@ async function pairOverWifi() {
         h('img', { src: svg(r.appQr), alt: t('s.pair.downloadQr') }),
         h('small', { class: 'hint' }, t('s.wifi.step1Hint'))),
       pairBox),
-    h('p', { class: 'hint', style: 'margin:0' }, r.hosts.length
+    h('p', { class: 'connect-wait', role: 'status' }, h('i', {}), t('s.connect.waiting')),
+    h('p', { class: 'hint', style: 'margin:8px 0 0' }, r.hosts.length
       ? t('s.pair.hosts', { hosts: r.hosts.join(', '), port: r.port })
       : t('s.pair.noHosts')),
     h('div', { class: 'row', style: 'margin-top:8px' },
-      h('button', { class: 'btn sm', onclick: () => { navigator.clipboard?.writeText(r.link); toast(t('s.js.pairLinkCopied')); } }, t('s.pair.copy'))));
+      h('button', { class: 'btn sm', onclick: () => { navigator.clipboard?.writeText(r.link); toast(t('s.js.pairLinkCopied')); } }, t('s.pair.copy'))),
+    usbHelp());
   const tick = async () => {
     try {
       const s = await (await fetch('/api/pair/status')).json();
       if (mine !== pairAttempt) return; // this dialog was closed (and maybe a new one opened) while waiting
-      if (s.claims > r.claims) { onModalClose = () => { pairAttempt++; clearInterval(timer); }; closeModal(); toast(t('s.js.pairedWifi')); return; }
+      if (s.claims > r.claims) {
+        // paired: say so in the dialog, where the user is looking, instead of closing it under them
+        onModalClose = () => { pairAttempt++; };
+        clearInterval(timer);
+        $('modalBody').replaceChildren(h('div', { class: 'connect-done', role: 'status' },
+          h('i', {}), h('h3', {}, t('s.connect.doneTitle')), h('p', { class: 'connect-lead', style: 'margin:0' }, t('s.connect.doneText')),
+          h('button', { class: 'btn primary', style: 'margin-top:12px', onclick: closeModal }, t('s.connect.done'))));
+        loadInfo(); loadPhones();
+        return;
+      }
     } catch (_) { }
     if (mine !== pairAttempt) return;
     const ms = r.expiresAt - Date.now();
@@ -5140,6 +5191,13 @@ async function loadInfo() {
     const pill = $('phone');
     pill.className = 'pill' + (i.connected ? ' on' : '');
     pill.querySelector('span').textContent = i.connected ? t('s.conn.connected') + (i.via ? ' · ' + i.via : '') : t('s.conn.notConnected');
+    $('connectBtn').classList.toggle('primary', !i.connected);
+    let resume = false, offered = true;
+    try { resume = sessionStorage.getItem('xd-connect') === '1'; sessionStorage.removeItem('xd-connect'); offered = localStorage.getItem('xd-connect-offered') === '1'; } catch (_) {}
+    if (cfg && $('modal').hidden && (resume || (!i.connected && !offered))) {
+      try { localStorage.setItem('xd-connect-offered', '1'); } catch (_) {}
+      pairOverWifi();
+    }
     const osBefore = osName;
     osName = i.os || 'windows';
     if (osName !== osBefore && $('controlSettings')?.childElementCount) renderControlSettings(); // the listening switch is per system
@@ -5193,6 +5251,7 @@ async function loadInfo() {
     renderLanStatus();
     $('restartBtn').hidden = !lan.restartNeeded;
     renderUpdate(await (await fetch('/api/update')).json());
+    loadAppUpdate();
     renderWebhooks(lan);
     const [claudeHook, codexHook, cursorHook, workbuddyHook, piHook] = await Promise.all([
       fetch('/api/claude/hook').then((r) => r.json()),
@@ -5229,7 +5288,7 @@ function fillDefaults() {
   cfg.libreHardwareMonitorPort ??= 8085;
   cfg.nvidiaSmi ??= true;
   cfg.batteries ??= { corsair: false };
-  cfg.pages = fitPages(cfg.pages); cfg.shortcuts ??= []; cfg.rules ??= []; cfg.display ??= {}; cfg.display.wallpaper ??= { dim: 45, blur: 0 }; cfg.night = { enabled: true, start: '00:30', end: '07:30', brightness: 0.02, torch: 'off', torchMin: 5, ...cfg.night }; cfg.weather ??= {}; cfg.weather.unit ??= 'celsius'; cfg.weather.model ??= ''; cfg.photos ??= { source: 'folder', folder: '', subfolders: true, immichUrl: '', immichKey: '', immichAlbum: '', immichAlbumName: '' }; cfg.lan ??= { enabled: false, port: 8766 }; cfg.updates ??= { auto: true, repo: 'parthxd3/phonebox' }; cfg.claude ??= { phoneApprovals: true, timeoutSec: 90, onlyWhenAway: false, shareSessionTitles: false, shareConversation: false, replyOnStop: false, watchWsl: false }; cfg.claude.extraCredentialDirs ??= []; cfg.opencode ??= { phoneApprovals: false, timeoutSec: 90, onlyWhenAway: false, alwaysCountdownSec: 10, watchWsl: false, shareSessionTitles: false, sessions: false };
+  cfg.pages = fitPages(cfg.pages); cfg.shortcuts ??= []; cfg.rules ??= []; cfg.display ??= {}; cfg.display.wallpaper ??= { dim: 45, blur: 0 }; cfg.night = { enabled: true, start: '00:30', end: '07:30', brightness: 0.02, torch: 'off', torchMin: 5, ...cfg.night }; cfg.weather ??= {}; cfg.weather.unit ??= 'celsius'; cfg.weather.model ??= ''; cfg.photos ??= { source: 'folder', folder: '', subfolders: true, immichUrl: '', immichKey: '', immichAlbum: '', immichAlbumName: '' }; cfg.lan ??= { enabled: false, port: 8766 }; cfg.updates ??= { auto: true, repo: 'parthxd3/phonebox' }; cfg.updates.phoneWireless ??= true; cfg.claude ??= { phoneApprovals: true, timeoutSec: 90, onlyWhenAway: false, shareSessionTitles: false, shareConversation: false, replyOnStop: false, watchWsl: false }; cfg.claude.extraCredentialDirs ??= []; cfg.opencode ??= { phoneApprovals: false, timeoutSec: 90, onlyWhenAway: false, alwaysCountdownSec: 10, watchWsl: false, shareSessionTitles: false, sessions: false };
   cfg.codexBar ??= { providers: ['claude', 'codex', 'antigravity', 'grok'], rotate: true, pageSize: 2, rotateInterval: 8 };
   for (const [k, v] of Object.entries({ language: 'auto', hour12: false, idleReturnSec: 90, switchCountdownSec: 3, touchGraceSec: 20, minDwellSec: 15, holdMaxMin: 30, keepAwake: true, openOnConnect: true,
     showSeconds: true, weekStart: 'monday', vibrate: true, finishToast: true, finishToastSec: 3, finishSound: false, approvalSound: false, notifySound: false, finishSoundVolume: 70, volumeKeys: true, artTint: true, nightWhenUnreachable: false, unreachableNightDelayMin: 5, proximityWake: true, orientation: 'landscape', tabletRows: false, theme: 'default', accent: '#2dd4bf' })) cfg.display[k] ??= v;
@@ -5333,7 +5392,7 @@ function renderUpdate(u) {
   const line = (k, v) => [h('dt', {}, k), h('dd', {}, v)];
   $('updInfo').replaceChildren(
     ...line(t('s.adv.agent'), s.agentVersion + (s.agentUpdate ? ` → ${s.latest}` : ' ' + t('s.adv.upToDate')) + (u.installed ? '' : ' · ' + t('s.adv.notInstalledCopy'))),
-    ...line(t('s.adv.phoneApp'), s.appVersion ? s.appVersion + (s.appUpdate ? ` → ${s.latest} ` + t('s.adv.needsUsb') : ' ' + t('s.adv.upToDate')) : t('s.adv.notSeenYet')),
+    ...line(t('s.adv.phoneApp'), s.appVersion ? s.appVersion + (s.appUpdate ? ` → ${s.latest}` + (cfg.updates?.phoneWireless === false ? ' ' + t('s.adv.needsUsb') : '') : ' ' + t('s.adv.upToDate')) : t('s.adv.notSeenYet')),
     ...line(t('s.adv.latestRelease'), s.latest ? s.latest : '—'),
     ...line(t('s.adv.lastCheck'), s.lastCheck ? new Date(s.lastCheck).toLocaleString() : t('s.adv.notYet')));
   // a copy outside the installed folder never updates itself (the line above says so): no button that does nothing (#497)
@@ -5350,6 +5409,43 @@ function renderUpdate(u) {
     s.appUpdate && `${t('s.adv.phoneApp')}: ${s.appVersion} → ${s.latest}`].filter(Boolean).join('\n');
   $('updState').textContent = s.error ? s.error : s.state !== 'idle' ? s.state + '…' : '';
 }
+// Phone app updates without a cable: the file this computer offers, and what the phone last said about it
+function renderAppUpdate(a) {
+  const line = (k, v) => [h('dt', {}, k), h('dd', {}, v)];
+  const o = a.offer, p = a.phone;
+  const known = { downloading: 's.appupd.downloading', installing: 's.appupd.downloading', permission: 's.appupd.permission', approve: 's.appupd.approve', older: 's.appupd.older', ready: 's.appupd.ready' };
+  const state = !p ? t('s.appupd.noPhone')
+    : o && p.sha256 === o.sha256 ? t('s.appupd.current')
+    : p.state.startsWith('failed') ? t('s.appupd.failed') + p.state.slice(6)
+    : known[p.state] ? t(known[p.state])
+    : o ? '…' : t('s.appupd.current');
+  $('appUpdInfo').replaceChildren(
+    ...line('APK', o ? `${o.file} · ${o.versionName} (${o.versionCode}) · ${(o.size / 1048576).toFixed(1)} MB` : t('s.appupd.none')),
+    ...line(t('s.adv.phoneApp'), state));
+  $('appUpdSend').disabled = !o;
+  $('appUpdRemove').hidden = o?.source !== 'chosen';
+}
+async function loadAppUpdate() {
+  try { renderAppUpdate(await (await fetch('/api/phone/app')).json()); } catch (_) { /* the agent is restarting */ }
+}
+$('appUpdSend').onclick = async () => {
+  const res = await fetch('/api/phone/app/send', { method: 'POST' });
+  if (!res.ok) return toast(t('s.appupd.none'), true);
+  toast(t('s.appupd.sent'));
+  renderAppUpdate(await res.json());
+  // the phone answers within seconds; show what it says without a reload
+  for (let i = 0; i < 20; i++) { await new Promise((r) => setTimeout(r, 3000)); await loadAppUpdate(); }
+};
+$('appUpdChoose').onclick = () => $('appUpdFile').click();
+$('appUpdFile').onchange = async () => {
+  const file = $('appUpdFile').files[0];
+  $('appUpdFile').value = '';
+  if (!file) return;
+  const res = await fetch('/api/phone/app', { method: 'POST', headers: { 'Content-Type': 'application/octet-stream' }, body: file });
+  if (!res.ok) return toast(t('s.appupd.badFile'), true);
+  renderAppUpdate(await res.json());
+};
+$('appUpdRemove').onclick = async () => renderAppUpdate(await (await fetch('/api/phone/app', { method: 'DELETE' })).json());
 $('updCheck').onclick = async () => {
   $('updState').textContent = 'checking…';
   await fetch('/api/update/check', { method: 'POST' });
@@ -5534,6 +5630,7 @@ $('wallpaperRemove').onclick = () => sendWallpaper('DELETE');
 refreshWallpaper();
 $('modalClose').onclick = closeModal;
 $('lanPair').onclick = pairOverWifi;
+$('connectBtn').onclick = pairOverWifi;
 $('modal').onclick = (e) => { if (e.target.id === 'modal') closeModal(); };
 const whTry = (fn, ok) => async () => { try { await fn(); toast(tc(ok)); loadPushed(); } catch (e) { toast(e.message, true); } };
 $('whNotify').onclick = whTry(() => postJson('/api/notify', { title: 'XDDocK', text: tc('Hello from the settings page'), level: 'ok' }), 'Sent — look at the phone');

@@ -51,4 +51,8 @@
     <string name="bridge_last_failed">Ostatnie powiadomienie nie dotarło na Maca; jest przechowywane przez dwie minuty</string>
     <string name="bridge_access_idle">Dostęp do powiadomień jest dozwolony, ale Android nie uruchomił jeszcze nasłuchu. Otwórz ten ekran ponownie lub sprawdź ustawienie baterii XDDocK.</string>
     <string name="no_clock_app">Nie znaleziono aplikacji zegara</string>
+    <string name="update_permission_title">Zezwolić na aktualizacje z komputera?</string>
+    <string name="update_permission_message">XDDocK może aktualizować się ze sparowanego komputera, bez kabla. Android wymaga, aby raz zezwolić XDDocK na instalowanie aplikacji.</string>
+    <string name="update_permission_open">Otwórz ustawienia</string>
+    <string name="update_done">XDDocK został zaktualizowany. Dotknij, aby otworzyć.</string>
 </resources>

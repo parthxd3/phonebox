@@ -51,4 +51,8 @@
     <string name="bridge_last_failed">De laatste melding kon de Mac niet bereiken; hij wordt twee minuten bewaard</string>
     <string name="bridge_access_idle">Toegang tot meldingen is toegestaan, maar Android heeft de listener nog niet gestart. Open dit scherm opnieuw of controleer de batterij-instelling van XDDocK.</string>
     <string name="no_clock_app">Geen klok-app gevonden</string>
+    <string name="update_permission_title">Updates vanaf je computer toestaan?</string>
+    <string name="update_permission_message">XDDocK kan zichzelf zonder kabel bijwerken vanaf je gekoppelde computer. Android wil dat je XDDocK één keer toestaat apps te installeren.</string>
+    <string name="update_permission_open">Instellingen openen</string>
+    <string name="update_done">XDDocK is bijgewerkt. Tik om te openen.</string>
 </resources>

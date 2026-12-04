@@ -51,4 +51,8 @@
     <string name="bridge_last_failed">Останнє сповіщення не дійшло до Mac; воно зберігається дві хвилини</string>
     <string name="bridge_access_idle">Доступ до сповіщень дозволено, але Android ще не запустив слухач. Відкрийте цей екран знову або перевірте налаштування батареї XDDocK.</string>
     <string name="no_clock_app">Застосунок «Годинник» не знайдено</string>
+    <string name="update_permission_title">Дозволити оновлення з комп’ютера?</string>
+    <string name="update_permission_message">XDDocK може оновлюватися зі спареного комп’ютера без кабелю. Android потребує, щоб ви один раз дозволили XDDocK встановлювати застосунки.</string>
+    <string name="update_permission_open">Відкрити налаштування</string>
+    <string name="update_done">XDDocK оновлено. Торкніться, щоб відкрити.</string>
 </resources>

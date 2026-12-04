@@ -57,4 +57,8 @@
     <string name="bridge_pair_again">The Mac no longer knows this phone: connect it by USB once, or pair again.</string>
     <string name="bridge_send_unknown">No answer from the Mac: the text may have arrived. Check on the Mac before sending it again.</string>
     <string name="no_clock_app">No clock app found</string>
+    <string name="update_permission_title">Allow updates from your computer?</string>
+    <string name="update_permission_message">XDDocK can update itself from your paired computer, without a cable. Android needs you to allow XDDocK to install apps once.</string>
+    <string name="update_permission_open">Open settings</string>
+    <string name="update_done">XDDocK was updated. Tap to open.</string>
 </resources>

@@ -39,14 +39,6 @@ Windows, Linux and macOS. No root, XDDocK account or cloud service required.</p>
   <a href="#quick-start"><b>Quick start</b></a>
 </p>
 
-<p align="center">
-  <a href="https://github.com/parthxd3/phonebox/actions/workflows/build.yml"><img src="https://github.com/parthxd3/phonebox/actions/workflows/build.yml/badge.svg" alt="Build status"></a>
-  <a href="https://github.com/parthxd3/phonebox/releases/latest"><img src="https://img.shields.io/github/v/release/parthxd3/phonebox?label=release" alt="Latest release"></a>
-  <img src="https://img.shields.io/badge/Windows%20%C2%B7%20Linux%20%C2%B7%20macOS-.NET%2010-512bd4" alt="Windows, Linux, macOS; .NET 10">
-  <img src="https://img.shields.io/badge/Android-5%2B-3ddc84" alt="Android 5+">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license"></a>
-</p>
-
 <p align="center"><img src="docs/hero-0.6.png" width="900" alt="XDDocK on three phones showing automation, home and planner pages"><br>
 <sub>Example layouts with demo data.</sub></p>
 
@@ -192,22 +184,6 @@ Musl Linux (such as Alpine) has no release build. See the [full compatibility ta
 
 The [UMIDIGI BISON extras](extras/umidigi-bison) contain the reversible, no-root tune-up used on the original development phone.
 
-## Community add-ons
-
-Add-ons are written and maintained by their authors. XDDocK doesn't review or ship them. They run with your own
-rights on the computer and can change XDDocK settings through `PUT /api/settings`, so read what an add-on does
-before you install it. `GET /api/settings` leaves out keys and tokens for them, but that is not a login: a program on
-your computer can imitate the settings page.
-
-| Add-on | What it does | What it sends outside the PC |
-|---|---|---|
-| [XDDocK Games Tab](https://github.com/lucasaz/xddock-games-tab) (Windows) | A Games page with live FPS, cover art and play time, through the push API and a Custom HTML widget | Store / Xbox apps' package names, with the Windows display language and region, to the Microsoft Store catalog (`displaycatalog.mp.microsoft.com`); Steam games' app IDs to the Steam store (`store.steampowered.com`), for the cover address; the phone loads cover images from Microsoft's image servers and from Steam's, whose URL contains the game's Steam app ID |
-| [XDDocK for GNOME](https://github.com/Gabrielmororo180/xddock-gnome) (Linux, GNOME) | CPU and the Claude session quota in the GNOME top bar; a click opens the panel, with page tabs, right below it. Also works as a desktop widget | Nothing of its own; the panel it opens makes the same requests as on the phone, such as the weather from `api.open-meteo.com` (see [PRIVACY.md](PRIVACY.md)) |
-| [Xddock Keyboard Addon](https://github.com/Ultraalmir/Keyboard-Addon-for-XDDocK) (Windows) | Global keyboard shortcuts for direct page navigation, plus Next / Previous controls and a tray settings panel | Nothing; it only calls the local agent on `127.0.0.1`|
-| [XDDocK Spellbox](https://github.com/OtosanX/xddock-spellbox) (Windows) | A companion app and a WoW Forever add-on: spells, action bars, macros, items and pet controls on the panel, through the push API and a Custom HTML widget | Character and action-bar data, launcher labels and pictures you add, to your paired XDDocK panels only; no other server |
-| [DeskPane](https://github.com/tomarai85/deskpane) (iPhone, iOS 15+) | An unofficial iPhone app built from the iOS companion in [ios/XDDocK](ios/XDDocK/README.md), with an iOS look, built and signed by its author, not by XDDocK; a [TestFlight beta](https://testflight.apple.com/join/9BQYYgP9) for people who don't build with Xcode (TestFlight itself needs iOS 16 or later) | Nothing of its own; the panel makes the same requests as in the Android app, such as the weather from `api.open-meteo.com` (see [PRIVACY.md](PRIVACY.md)). TestFlight sends crash reports, usage data such as session and install counts, and feedback you choose to send, to Apple and the developer |
-| [XDDocK Reminders](https://github.com/Varucard/xddock-reminders) (Windows) | Reminders and alarms written in a note on the panel and shown as XDDocK notifications, through the push API, Note, Pushed value and Custom HTML widgets. Adds one page and two shortcuts to the XDDocK settings, a desktop shortcut that opens a window to manage reminders from the computer, a Startup shortcut with a background PowerShell process, one Task Scheduler task per reminder, and a copy of `config.json` (which can hold your XDDocK keys) in its folder; its uninstaller removes all of them | Nothing; it only calls the local agent on `127.0.0.1` |
-
 ## Security & privacy
 
 The desktop settings server listens on `127.0.0.1:8765`. USB reaches the agent through `adb reverse` on a loopback
@@ -244,12 +220,6 @@ The Windows agent and the Android app are not code-signed by a certificate autho
 antivirus may warn about a downloaded copy. Build them yourself with `build-exe.bat` and `build-apk.bat` if you prefer.
 Bundled runtime and library notices are in [THIRD-PARTY-NOTICES.txt](agent/XDDocK.Agent/THIRD-PARTY-NOTICES.txt);
 see the [privacy policy](PRIVACY.md).
-
-## Thanks
-
-People who tested XDDocK on their own hardware:
-
-- [anandyakshit](https://github.com/anandyakshit): Android 7 support, on an Android 7.1.1 phone.
 
 ## License
 

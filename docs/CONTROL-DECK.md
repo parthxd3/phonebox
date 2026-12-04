@@ -130,7 +130,7 @@ volume, balance, microphone, push-to-talk, emergency mute, audio profiles and ou
 Linux has one default device per direction, so all three Windows roles follow it. Monitor sources and streams a
 module made (the loopbacks of a virtual mixer, a combine sink) are left out; virtual sinks (`module-null-sink`)
 are listed as outputs, so the channels of a virtual mixer such as
-[KORVEX Audio Console](https://github.com/mikicolmena/KORVEX-Audio-Console) (local, MIT) show up as faders. Level meters
+KORVEX Audio Console (local, MIT) show up as faders. Level meters
 on Linux are off by default: **Show sound levels on Linux** in the Control Deck
 settings turns them on (KDE Plasma shows the captures as microphone use, so it is a choice). They use `parec` (same
 package as `pactl`): while an enabled page holds a widget that draws meters

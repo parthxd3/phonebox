@@ -8,18 +8,18 @@
 <title>Pair XDDocK</title>
 <link rel="icon" href="../favicon.ico">
 <style>
-:root { --bg: #07090d; --panel: #10141b; --line: #232a35; --text: #eef2f6; --muted: #8a94a3; --accent: #2dd4bf; --warn: #f59e0b; color-scheme: dark; }
+:root { --bg: #141415; --panel: #19191b; --line: rgba(237, 237, 237, .1); --text: #ededed; --muted: #a1a1a6; --accent: #a78bfa; --warn: #f5b454; color-scheme: dark; }
 * { box-sizing: border-box; margin: 0; }
 body { background: var(--bg); color: var(--text); font: 16px/1.5 "Segoe UI", system-ui, -apple-system, sans-serif; min-height: 100vh; }
 .wrap { max-width: 520px; margin: 0 auto; padding: 32px 16px; }
 header { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
 header img { width: 32px; height: 32px; }
-h1 { font-size: 20px; }
+h1 { font-size: 20px; font-weight: 500; }
 .card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 18px; margin-bottom: 14px; }
-.card h2 { font-size: 17px; margin-bottom: 6px; }
+.card h2 { font-size: 17px; font-weight: 500; margin-bottom: 8px; }
 .muted { color: var(--muted); font-size: 14px; }
-.btn { display: block; text-align: center; text-decoration: none; font-weight: 600; border-radius: 12px; padding: 14px; margin-top: 14px; }
-.primary { background: var(--accent); color: #062b26; }
+.btn { display: block; text-align: center; text-decoration: none; font-weight: 500; border-radius: 10px; padding: 14px; margin-top: 16px; }
+.primary { background: var(--text); color: #141415; }
 .secondary { border: 1px solid var(--line); color: var(--text); }
 .warn { color: var(--warn); }
 code { font-size: 13px; }
@@ -42,7 +42,7 @@ code { font-size: 13px; }
 
   <div class="card" id="bad" hidden>
     <h2 class="warn">This pairing link is incomplete</h2>
-    <p class="muted">Scan the QR code again from XDDocK on the computer: Settings › General › Wi-Fi &amp; Tailscale › Pair a phone over Wi-Fi.</p>
+    <p class="muted">Scan the QR code again from XDDocK on the computer: press <b>Connect a phone</b> at the top of its settings.</p>
   </div>
 
   <div class="card" id="cannotOpen" hidden>

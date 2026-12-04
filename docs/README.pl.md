@@ -39,14 +39,6 @@ Windows, Linux i macOS. Bez roota, bez konta XDDocK i bez chmury.</p>
   <a href="#szybki-start"><b>Szybki start</b></a>
 </p>
 
-<p align="center">
-  <a href="https://github.com/parthxd3/phonebox/actions/workflows/build.yml"><img src="https://github.com/parthxd3/phonebox/actions/workflows/build.yml/badge.svg" alt="Status budowania"></a>
-  <a href="https://github.com/parthxd3/phonebox/releases/latest"><img src="https://img.shields.io/github/v/release/parthxd3/phonebox?label=release" alt="Najnowsze wydanie"></a>
-  <img src="https://img.shields.io/badge/Windows%20%C2%B7%20Linux%20%C2%B7%20macOS-.NET%2010-512bd4" alt="Windows, Linux, macOS; .NET 10">
-  <img src="https://img.shields.io/badge/Android-5%2B-3ddc84" alt="Android 5+">
-  <a href="../LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="Licencja MIT"></a>
-</p>
-
 <p align="center"><img src="hero-0.6.png" width="900" alt="XDDocK na trzech telefonach"><br>
 <sub>Przykładowe układy z danymi demonstracyjnymi.</sub></p>
 

@@ -51,4 +51,8 @@
     <string name="bridge_last_failed">直近の通知は Mac に届きませんでした。2 分間保持されます</string>
     <string name="bridge_access_idle">通知へのアクセスは許可されていますが、Android がまだリスナーを起動していません。この画面をもう一度開くか、XDDocK のバッテリー設定を確認してください。</string>
     <string name="no_clock_app">時計アプリが見つかりません</string>
+    <string name="update_permission_title">パソコンからの更新を許可しますか？</string>
+    <string name="update_permission_message">XDDocK はペアリングしたパソコンからケーブルなしで自分を更新できます。Android では、XDDocK によるアプリのインストールを一度許可する必要があります。</string>
+    <string name="update_permission_open">設定を開く</string>
+    <string name="update_done">XDDocK を更新しました。タップして開きます。</string>
 </resources>

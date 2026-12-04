@@ -422,6 +422,8 @@ public sealed class UpdateConfig
     /// <summary>Install new GitHub releases automatically (phone app over USB, agent in place).</summary>
     public bool Auto { get; set; } = true;
     public string Repo { get; set; } = "parthxd3/phonebox";
+    /// <summary>Phones install the app file this computer offers by themselves, over Wi-Fi or USB (PhoneAppOffer).</summary>
+    public bool PhoneWireless { get; set; } = true;
 }
 
 public sealed class ClaudeConfig

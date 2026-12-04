@@ -51,4 +51,8 @@
     <string name="bridge_last_failed">Son bildirim Mac\'e ulaşamadı; iki dakika saklanır</string>
     <string name="bridge_access_idle">Bildirim erişimine izin verildi, ancak Android dinleyiciyi henüz başlatmadı. Bu ekranı tekrar açın veya XDDocK\'ın pil ayarını kontrol edin.</string>
     <string name="no_clock_app">Saat uygulaması bulunamadı</string>
+    <string name="update_permission_title">Bilgisayarınızdan güncellemelere izin verilsin mi?</string>
+    <string name="update_permission_message">XDDocK, eşleştirilmiş bilgisayarınızdan kablosuz olarak kendini güncelleyebilir. Android, XDDocK\'un uygulama yüklemesine bir kez izin vermenizi ister.</string>
+    <string name="update_permission_open">Ayarları aç</string>
+    <string name="update_done">XDDocK güncellendi. Açmak için dokunun.</string>
 </resources>

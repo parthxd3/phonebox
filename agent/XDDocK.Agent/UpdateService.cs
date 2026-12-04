@@ -85,6 +85,25 @@ public sealed class UpdateService(ConfigStore cfg, AdbReverse adb, IHostApplicat
     private bool PhoneRetryPending => _latest?.Version is { } latest && _phoneRetryFor == latest
         && _phoneRetry.Any(cfg.Get().UsesUsbDevice);
 
+    /// <summary>Where a verified release APK goes for phones that update without a cable; set once at startup.</summary>
+    public PhoneAppOffer? PhoneOffer { get; set; }
+
+    /// <summary>Downloads and verifies the release APK and offers it to the phones over their own link.</summary>
+    private async Task<bool> OfferWirelesslyAsync(CancellationToken ct)
+    {
+        if (PhoneOffer is null || !cfg.Get().Updates.PhoneWireless || _latest?.Apk is null) return false;
+        try
+        {
+            PhoneOffer.SetRelease(await VerifiedDownloadAsync(_latest.Apk, $"XDDocK-{_latest.Version}.apk", ct));
+            return PhoneOffer.Current() is not null;
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException || !ct.IsCancellationRequested)
+        {
+            log.LogWarning("phone app for wireless update: {Msg}", ex.Message);
+            return false;
+        }
+    }
+
     public UpdateStatus Status(bool includeAndroid = true)
     {
         var latest = _latest?.Version;
@@ -167,6 +186,9 @@ public sealed class UpdateService(ConfigStore cfg, AdbReverse adb, IHostApplicat
             if (_state == "restarting") return;
             var attempted = false;
             var failed = false;
+            // phones that are not on USB (or have USB debugging off) fetch the same file themselves
+            var wireless = s.AppUpdate && await OfferWirelesslyAsync(ct);
+            if (wireless && !automatic) PhoneOffer!.Send();
             if (s.AppUpdate && adb.Connected)
             {
                 attempted = true;
@@ -186,7 +208,7 @@ public sealed class UpdateService(ConfigStore cfg, AdbReverse adb, IHostApplicat
             }
             // asked for by hand, but there is no phone to install on: say so, or the button looks like it did nothing.
             // An earlier install failure stays instead, since it is why that phone's update is still pending.
-            else if (s.AppUpdate && !automatic && !PhoneRetryPending)
+            else if (s.AppUpdate && !automatic && !PhoneRetryPending && !wireless)
             {
                 failed = true;
                 _error = "The phone app was not updated. "

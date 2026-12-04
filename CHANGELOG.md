@@ -2,6 +2,26 @@
 
 ## Unreleased
 
+## 0.11.0 — 2026-12-04
+
+- **Connect a phone:** a button that is always in the header of Settings opens one guide for pairing. It turns Wi-Fi
+  pairing on (and restarts XDDocK) when it is off, shows the QR code, waits for the phone and confirms when it is
+  connected; the USB steps are in the same guide. It opens by itself the first time when no phone is connected.
+- **Phone app updates without a cable:** the PC app offers the phone app file (APK) to its phones, and the phone
+  downloads it over its normal link (Wi-Fi or USB), checks its SHA-256 and installs it. Settings › Updates has a new
+  **Phone app updates** card: a switch for phones to do this by themselves (on by default), **Send to phone now**, and
+  **Choose APK file**. The file is the one chosen there, else the newest `XDDocK-<version>.apk` in the folder of
+  `XDDocKAgent.exe`, else the APK of the latest GitHub release. The first time, the phone asks you to allow XDDocK to
+  install apps; from Android 12 later updates need no tap, older Android shows its install prompt. Android only
+  accepts a file signed with the same key as the installed app, and never an older version. On Android 10 and newer
+  the panel may need to be opened again after an update (a notification offers it).
+- **New look for Settings and the website:** graphite surfaces with one violet accent, in light and dark. The
+  website is now a product page with download buttons, the live demo, the three steps to connect and a FAQ.
+- **Phone panel:** small dim text is easier to read, the glow behind the widgets is quieter, and the **XDDocK violet**
+  theme uses the same graphite and violet as Settings. The default theme and accent are unchanged.
+- **Docs:** links to people and to other projects are removed from the README files and the website (the lists of
+  community add-ons and thanks, the badge row, the code signing section). Links to the tools XDDocK works with stay.
+
 ## 0.10.9 — 2026-12-03
 
 First XDDocK release. XDDocK is based on PhoneBox 0.10.9 by Ersin KOÇ (MIT licence); this release renames the

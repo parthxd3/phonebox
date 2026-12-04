@@ -1260,6 +1260,7 @@
     if (path === '/api/pair/status') return json({ claims: 0 });
     if (path === '/api/pair/cancel' && method === 'POST') return json({});
     if (path === '/api/lan') return json({ configured: true, active: true, port: 8766, restartNeeded: false, hosts: ['192.168.1.20', '100.101.102.103'], fingerprint: 'demo' });
+    if (path === '/api/phone/app' || path === '/api/phone/app/send') return json({ offer: { source: 'folder', versionName: VERSION, versionCode: 63, sha256: 'demo', size: 3254295, file: `XDDocK-${VERSION}.apk` }, phone: { sha256: 'demo', versionCode: 63, state: 'current', at: Date.now() } });
     if (path === '/api/update') return json({ status: { agentVersion: VERSION, appVersion: VERSION, latest: VERSION, releaseUrl: 'https://github.com/parthxd3/phonebox/releases/latest', agentUpdate: false, appUpdate: false,
       lastCheck: now() - 3600e3, state: 'idle', error: null }, auto: (await config()).updates?.auto !== false, installed: true });
     if (path === '/api/update/changelog') return json({ from: '0.10.6', latest: '0.10.8', releases: [

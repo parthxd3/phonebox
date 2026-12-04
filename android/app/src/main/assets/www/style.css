@@ -5,7 +5,7 @@
   --line: rgba(255, 255, 255, 0.08);
   --text: #eef2f6;
   --muted: #8a94a3;
-  --dim: #5b6472;
+  --dim: #7a8392;
   --cpu: #2dd4bf;
   --gpu: #84cc16;
   --ram: #a78bfa;
@@ -36,7 +36,7 @@ body[data-theme="midnight"] { --bg: #060a17; --card: rgba(120, 150, 255, 0.07); 
 body[data-theme="warm"] { --bg: #0e0907; --card: rgba(255, 196, 150, 0.06); --card-hi: rgba(255, 196, 150, 0.1); --line: rgba(255, 196, 150, 0.1); --text: #f6ede5; --muted: #a8968a; --dim: #6f6259; }
 body[data-theme="graphite"] { --bg: #16181c; --card: rgba(255, 255, 255, 0.06); --card-hi: rgba(255, 255, 255, 0.09); --line: rgba(255, 255, 255, 0.1); }
 body[data-theme="graphite"]::before { opacity: .45; }
-body[data-theme="xddock"] { --bg: #0a0614; --card: rgba(168, 85, 247, 0.075); --card-hi: rgba(168, 85, 247, 0.13); --line: rgba(192, 132, 252, 0.17); --muted: #a79cc6; --dim: #6d6390; --ambient: 168, 85, 247; }
+body[data-theme="xddock"] { --bg: #0b0b0d; --card: rgba(255, 255, 255, 0.05); --card-hi: rgba(167, 139, 250, 0.13); --line: rgba(255, 255, 255, 0.09); --muted: #a1a1a6; --dim: #85858b; --ambient: 139, 92, 246; }
 #dots i.on { background: color-mix(in srgb, var(--accent, #fff) 55%, white); }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -60,7 +60,7 @@ body::before {
   position: fixed;
   top: 0; right: 0; bottom: 0; left: 0;
   background:
-    radial-gradient(60% 80% at 78% 30%, rgba(var(--ambient), 0.16), transparent 70%),
+    radial-gradient(60% 80% at 78% 30%, rgba(var(--ambient), 0.11), transparent 70%),
     radial-gradient(50% 60% at 10% 100%, rgba(var(--ambient), 0.06), transparent 70%);
   transition: background 1.2s ease;
   pointer-events: none;

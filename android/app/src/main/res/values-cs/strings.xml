@@ -51,4 +51,8 @@
     <string name="bridge_last_failed">Poslední oznámení se do Macu nedostalo; uchovává se dvě minuty</string>
     <string name="bridge_access_idle">Přístup k oznámením je povolen, ale Android ještě nespustil naslouchání. Otevřete tuto obrazovku znovu nebo zkontrolujte nastavení baterie XDDocKu.</string>
     <string name="no_clock_app">Nenašla se žádná aplikace hodin</string>
+    <string name="update_permission_title">Povolit aktualizace z počítače?</string>
+    <string name="update_permission_message">XDDocK se může aktualizovat ze spárovaného počítače bez kabelu. Android potřebuje, abyste aplikaci XDDocK jednou povolili instalovat aplikace.</string>
+    <string name="update_permission_open">Otevřít nastavení</string>
+    <string name="update_done">XDDocK byl aktualizován. Klepnutím otevřete.</string>
 </resources>

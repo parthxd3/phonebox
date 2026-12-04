@@ -51,4 +51,8 @@
     <string name="bridge_last_failed">Die letzte Benachrichtigung hat den Mac nicht erreicht; sie wird zwei Minuten aufbewahrt</string>
     <string name="bridge_access_idle">Der Zugriff auf Benachrichtigungen ist erlaubt, aber Android hat den Listener noch nicht gestartet. Öffne diesen Bildschirm erneut oder prüfe die Akku-Einstellung von XDDocK.</string>
     <string name="no_clock_app">Keine Uhr-App gefunden</string>
+    <string name="update_permission_title">Updates von Ihrem Computer erlauben?</string>
+    <string name="update_permission_message">XDDocK kann sich ohne Kabel von Ihrem gekoppelten Computer aktualisieren. Android verlangt, dass Sie XDDocK einmal das Installieren von Apps erlauben.</string>
+    <string name="update_permission_open">Einstellungen öffnen</string>
+    <string name="update_done">XDDocK wurde aktualisiert. Zum Öffnen tippen.</string>
 </resources>

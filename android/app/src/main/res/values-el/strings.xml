@@ -53,4 +53,8 @@
     <string name="bridge_last_failed">Η τελευταία ειδοποίηση δεν έφτασε στο Mac· διατηρείται για δύο λεπτά</string>
     <string name="bridge_access_idle">Η πρόσβαση στις ειδοποιήσεις επιτρέπεται, αλλά το Android δεν έχει ξεκινήσει ακόμη τον ακροατή. Άνοιξε ξανά αυτή την οθόνη ή έλεγξε τη ρύθμιση μπαταρίας του XDDocK.</string>
     <string name="no_clock_app">Δεν βρέθηκε εφαρμογή ρολογιού</string>
+    <string name="update_permission_title">Να επιτρέπονται ενημερώσεις από τον υπολογιστή σας;</string>
+    <string name="update_permission_message">Το XDDocK μπορεί να ενημερώνεται από τον συζευγμένο υπολογιστή σας, χωρίς καλώδιο. Το Android χρειάζεται να επιτρέψετε μία φορά στο XDDocK να εγκαθιστά εφαρμογές.</string>
+    <string name="update_permission_open">Άνοιγμα ρυθμίσεων</string>
+    <string name="update_done">Το XDDocK ενημερώθηκε. Πατήστε για άνοιγμα.</string>
 </resources>

@@ -142,6 +142,10 @@ class MainActivity : Activity(), SensorEventListener {
     private val standbyProbes = Executors.newSingleThreadExecutor()
     // #1035: a minute's count of this process's open file descriptors, logged by kind as it climbs (FdCensus)
     private val fdChecks = Executors.newSingleThreadScheduledExecutor()
+    // app updates from the paired computer: asked on every resume, every half hour on screen, and when the computer says so
+    private val updater by lazy { AppUpdater(applicationContext, link) }
+    private val updateChecks = Executors.newSingleThreadScheduledExecutor()
+    private var updatePermissionDialog: AlertDialog? = null
     private var standbyPowerReceiver: BroadcastReceiver? = null
     private var standbyUsbReceiver: BroadcastReceiver? = null
     private var standbyScreenReceiver: BroadcastReceiver? = null
@@ -437,6 +441,7 @@ class MainActivity : Activity(), SensorEventListener {
         // once per process, not per activity, on a thread of its own: this activity's executor may be shut down before it runs
         if (lastRunLogged.compareAndSet(false, true)) Thread({ logLastRun() }, "fd-last-run").apply { isDaemon = true }.start()
         fdChecks.scheduleWithFixedDelay({ checkFds() }, 1, 1, TimeUnit.MINUTES)
+        updateChecks.scheduleWithFixedDelay({ checkAppUpdate() }, 30, 30, TimeUnit.MINUTES)
         // while the agent can't be reached, the stream asks less and less often, up to every 30 s (#1035): each
         // attempt costs a connection, and the panel's own poll still notices the computer coming back
         stream = AgentStream(link, retryMaxMs = PANEL_STREAM_RETRY_MAX_MS) { event, data ->
@@ -810,6 +815,7 @@ class MainActivity : Activity(), SensorEventListener {
         web.evaluateJavascript("window.onAppPause && window.onAppPause(false)", null) // the panel catches up at once
         link.searchesAutomatically = true // the automatic Wi-Fi search runs from here only, while the panel is on screen
         stream.start()
+        checkAppUpdate()
         // the phone's own music for the Now playing widget: told about every change while the panel is on screen, and
         // handed what is playing now (the page also asks once when it starts)
         PhoneMediaMonitor.onChange = { json -> pushPhoneMedia(json) }
@@ -819,6 +825,29 @@ class MainActivity : Activity(), SensorEventListener {
         hideSystemUi()
         sensors?.getDefaultSensor(Sensor.TYPE_LIGHT)?.let { sensors?.registerListener(this, it, SensorManager.SENSOR_DELAY_NORMAL) }
         sensors?.getDefaultSensor(Sensor.TYPE_PROXIMITY)?.let { sensors?.registerListener(this, it, SensorManager.SENSOR_DELAY_NORMAL) }
+    }
+
+    private fun checkAppUpdate() {
+        if (resumed) updater.check { runOnUiThread { askUpdatePermission() } }
+    }
+
+    /** Android 8+: the owner allows XDDocK to install apps once, on Android's own settings screen. */
+    private fun askUpdatePermission() {
+        if (!resumed || isFinishing || isDestroyed || updatePermissionDialog?.isShowing == true) return
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
+        val context = pairingContext()
+        updatePermissionDialog = AlertDialog.Builder(this)
+            .setTitle(context.getString(R.string.update_permission_title))
+            .setMessage(context.getString(R.string.update_permission_message))
+            .setPositiveButton(context.getString(R.string.update_permission_open)) { _, _ ->
+                runCatching {
+                    startActivity(Intent(android.provider.Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, android.net.Uri.parse("package:$packageName")))
+                }
+            }
+            .setNegativeButton(context.getString(R.string.pair_negative), null)
+            .setOnDismissListener { hideSystemUi() }
+            .show()
+            .pairingButtons(context)
     }
 
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
@@ -864,6 +893,8 @@ class MainActivity : Activity(), SensorEventListener {
         standbyScreenReceiver?.let { runCatching { unregisterReceiver(it) } }
         standbyProbes.shutdownNow()
         fdChecks.shutdownNow()
+        updateChecks.shutdownNow()
+        if (::link.isInitialized) updater.close()
         dictation.cancel(0)
         sensors?.unregisterListener(this)
         sensorHandler.removeCallbacks(lightFlush)
@@ -1300,6 +1331,10 @@ class MainActivity : Activity(), SensorEventListener {
             if (packageManager.getComponentEnabledSetting(alias) != want)
                 packageManager.setComponentEnabledSetting(alias, want, PackageManager.DONT_KILL_APP)
         }
+
+        /** The computer's "Send to phone now": the panel passes the event on (main.js, kind "appUpdate"). */
+        @JavascriptInterface
+        fun checkAppUpdate(key: String) { if (ok(key)) this@MainActivity.checkAppUpdate() }
 
         @JavascriptInterface
         fun version(key: String): String = if (ok(key)) packageManager.getPackageInfo(packageName, 0).versionName ?: "" else ""

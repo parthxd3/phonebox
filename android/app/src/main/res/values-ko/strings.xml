@@ -51,4 +51,8 @@
     <string name="bridge_last_failed">마지막 알림이 Mac에 도착하지 못했습니다. 2분 동안 보관됩니다</string>
     <string name="bridge_access_idle">알림 접근은 허용되었지만 Android가 아직 리스너를 시작하지 않았습니다. 이 화면을 다시 열거나 XDDocK의 배터리 설정을 확인하세요.</string>
     <string name="no_clock_app">시계 앱을 찾을 수 없습니다</string>
+    <string name="update_permission_title">컴퓨터에서 업데이트를 허용할까요?</string>
+    <string name="update_permission_message">XDDocK은 페어링된 컴퓨터에서 케이블 없이 스스로 업데이트할 수 있습니다. Android에서 XDDocK의 앱 설치를 한 번 허용해야 합니다.</string>
+    <string name="update_permission_open">설정 열기</string>
+    <string name="update_done">XDDocK이 업데이트되었습니다. 탭하여 엽니다.</string>
 </resources>

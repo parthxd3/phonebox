@@ -98,6 +98,7 @@ builder.Services.AddSingleton<PlexControl>();
 builder.Services.AddSingleton<ControlDeck>();
 builder.Services.AddHostedService(sp => sp.GetRequiredService<ControlDeck>());
 builder.Services.AddSingleton<PushStore>();
+builder.Services.AddSingleton<PhoneAppOffer>();
 builder.Services.AddSingleton<StockService>();
 // Phone bridge (macOS only): clipboard sharing with the paired phone. Every switch is off until Settings turns it on.
 builder.Services.AddSingleton<BridgeStream>();
@@ -202,6 +203,7 @@ if (portProblem is "in-use" or "reserved")
 }
 
 var adbReverse = app.Services.GetRequiredService<AdbReverse>();
+app.Services.GetRequiredService<UpdateService>().PhoneOffer = app.Services.GetRequiredService<PhoneAppOffer>();
 Shortcuts.OnLocked = cfgNow =>
 {
     if (cfgNow.Display.LockPhoneWithShortcut)
@@ -406,6 +408,42 @@ app.MapGet("/api/update", (UpdateService upd, ConfigStore cfg, HttpRequest req) 
 // Settings › General: install the phone app on a phone that does not have it yet (local only).
 app.MapPost("/api/phone/install", async (UpdateService upd) =>
     await upd.InstallAppAsync() is { } error ? Results.BadRequest(new { error }) : Results.Ok(new { ok = true }));
+// The phone app without a cable (PhoneAppOffer). The phone asks what is on offer and says what it has; it then
+// downloads the file. Both are on the phone's allow-lists (Lan.AllowedOverLan).
+app.MapGet("/api/app/update", (PhoneAppOffer offer, ConfigStore cfg, HttpRequest req, string? have, long? code, string? state) =>
+{
+    if (RequestGate.IsIosApp(req.Headers)) return Results.Json(new { available = false });
+    offer.Report(have, code ?? 0, state);
+    var o = offer.Current();
+    return Results.Json(new
+    {
+        available = o is not null, versionName = o?.VersionName, versionCode = o?.VersionCode, sha256 = o?.Sha256, size = o?.Size,
+        auto = cfg.Get().Updates.PhoneWireless, send = offer.SendToken,
+    });
+});
+app.MapGet("/api/app/apk", (PhoneAppOffer offer) =>
+    offer.Current() is { } o ? Results.File(o.Path, "application/vnd.android.package-archive") : Results.NotFound());
+// Settings › Updates › Phone app updates (local only: not on the phone's allow-lists)
+static object PhoneAppStatus(PhoneAppOffer offer)
+{
+    var o = offer.Current();
+    return new
+    {
+        offer = o is null ? null : new { o.Source, o.VersionName, o.VersionCode, o.Sha256, o.Size, file = Path.GetFileName(o.Path) },
+        phone = offer.Phone,
+    };
+}
+app.MapGet("/api/phone/app", (PhoneAppOffer offer) => Results.Json(PhoneAppStatus(offer)));
+app.MapPost("/api/phone/app", async (HttpContext ctx, PhoneAppOffer offer) =>
+{
+    ctx.Features.Get<Microsoft.AspNetCore.Http.Features.IHttpMaxRequestBodySizeFeature>()!.MaxRequestBodySize = PhoneAppOffer.MaxApkBytes;
+    return await offer.ChooseAsync(ctx.Request.Body, ctx.RequestAborted) is null
+        ? Results.BadRequest(new { error = "not the XDDocK phone app" })
+        : Results.Json(PhoneAppStatus(offer));
+});
+app.MapDelete("/api/phone/app", (PhoneAppOffer offer) => { offer.RemoveChosen(); return Results.Json(PhoneAppStatus(offer)); });
+app.MapPost("/api/phone/app/send", (PhoneAppOffer offer) =>
+    offer.Send() ? Results.Json(PhoneAppStatus(offer)) : Results.BadRequest(new { error = "no app file" }));
 app.MapPost("/api/update/check", async (UpdateService upd) => { await upd.CheckAsync(); return Results.Json(upd.Status()); });
 // Settings › Updates › See changelog (local only, like the other update routes: not on the phone's allow-lists)
 app.MapGet("/api/update/changelog", async (UpdateService upd, HttpRequest req, CancellationToken ct) =>
